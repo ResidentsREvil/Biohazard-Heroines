@@ -1,0 +1,931 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Claire Redfield — Concept Artworks</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #160811;
+    color: white;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   ARCHIVE LOADING SCREEN
+========================= */
+
+#archiveLoader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #160811;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity .8s ease,
+        visibility .8s ease;
+}
+
+#archiveLoader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.archive-loader-label {
+    color: #a56b87;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.archive-loader-title {
+    color: #f5a1c5;
+    font-size: 25px;
+    letter-spacing: 6px;
+    text-shadow:
+        0 0 15px rgba(245, 110, 170, .5),
+        0 0 35px rgba(190, 55, 120, .2);
+}
+
+.archive-loader-percentage {
+    margin-top: 20px;
+    color: #d3a1b8;
+    font-size: 11px;
+    letter-spacing: 4px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.archive-loader-line {
+    width: 260px;
+    height: 1px;
+    margin-top: 20px;
+    background: #51243c;
+    overflow: hidden;
+}
+
+.archive-loader-progress {
+    width: 0;
+    height: 100%;
+    background: #f5a1c5;
+    box-shadow:
+        0 0 12px rgba(245, 110, 170, .8);
+}
+
+.archive-loader-status {
+    margin-top: 16px;
+    color: #80516a;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   BACK
+========================= */
+
+.back {
+    position: fixed;
+    top: 25px;
+    left: 30px;
+    color: #b17b98;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    z-index: 20;
+    transition: .3s;
+}
+
+.back:hover {
+    color: #f5a1c5;
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+#musicButton {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 50;
+    padding: 10px 15px;
+    background: rgba(22, 8, 17, .85);
+    border: 1px solid #63334e;
+    color: #b17b98;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#musicButton:hover {
+    color: #f5a1c5;
+    border-color: #e88bb5;
+    box-shadow:
+        0 0 15px rgba(220, 90, 150, .2);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+    padding: 105px 20px 55px;
+    border-bottom: 1px solid #51243c;
+    background:
+        radial-gradient(
+            circle,
+            rgba(175, 65, 120, .13),
+            transparent 65%
+        );
+}
+
+.small-title {
+    color: #a56b87;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.jill-typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    border-right: 3px solid #f5a1c5;
+    font-size: clamp(45px, 7vw, 80px);
+    letter-spacing: 5px;
+    color: #ffd0e3;
+    text-shadow:
+        0 0 10px rgba(245, 110, 170, .5),
+        0 0 25px rgba(190, 55, 120, .25);
+    animation:
+        jillTyping 5s steps(20, end) infinite,
+        cursorBlink .7s step-end infinite;
+}
+
+
+.subtitle {
+    color: #a56b87;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 18px;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+    width: 86%;
+    max-width: 1100px;
+    margin: 70px auto 100px;
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title {
+    display: inline-block;
+    color: #f5a1c5;
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    text-shadow:
+        0 0 8px rgba(245, 110, 170, .7);
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #f5a1c5;
+    width: 0;
+    animation:
+        typingLoop 5s steps(10, end) infinite,
+        cursorBlink .7s step-end infinite;
+}
+
+
+/* =========================
+   WALLPAPERS
+========================= */
+
+.wallpaper-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+
+/* =========================
+   WALLPAPER CARD
+========================= */
+
+.wallpaper {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #63334e;
+    background: #200d18;
+    cursor: pointer;
+    animation:
+        appear .8s ease forwards;
+    transition:
+        transform .5s ease,
+        border-color .5s ease,
+        box-shadow .5s ease;
+}
+
+
+/* STAGGER */
+
+.wallpaper:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.wallpaper:nth-child(3) {
+    animation-delay: .3s;
+}
+
+
+/* =========================
+   WALLPAPER IMAGE
+========================= */
+
+.wallpaper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition:
+        transform .7s ease;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.wallpaper:hover {
+    transform: translateY(-8px);
+    border-color: #e88bb5;
+    box-shadow:
+        0 0 35px rgba(220, 90, 150, .25);
+}
+
+.wallpaper:hover img {
+    transform: scale(1.02);
+}
+
+
+/* =========================
+   NUMBER
+========================= */
+
+.wallpaper-number {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    z-index: 2;
+    color: #ffe0ed;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 10px rgba(245, 110, 170, .7);
+}
+
+
+/* =========================
+   IMAGE VIEWER
+========================= */
+
+#imageViewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(12, 2, 8, .96);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    cursor: pointer;
+}
+
+
+#largeImage {
+    max-width: 92%;
+    max-height: 92%;
+    object-fit: contain;
+    border: 1px solid #63334e;
+    box-shadow:
+        0 0 40px rgba(220, 90, 150, .25);
+}
+
+
+.close-viewer {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: #b17b98;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid #51243c;
+    text-align: center;
+    padding: 45px;
+    color: #80516a;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+
+/* =========================
+   TYPEWRITER
+========================= */
+
+@keyframes jillTyping {
+
+    0% {
+        width: 0;
+    }
+
+    40% {
+        width: 100%;
+    }
+
+    60% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0;
+    }
+
+}
+
+
+@keyframes typingLoop {
+
+    0% {
+        width: 0;
+    }
+
+    40% {
+        width: 100%;
+    }
+
+    60% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0;
+    }
+
+}
+
+
+/* =========================
+   CURSOR
+========================= */
+
+@keyframes cursorBlink {
+
+    50% {
+        border-color: transparent;
+    }
+
+}
+
+
+/* =========================
+   APPEAR
+========================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 800px) {
+
+    .content {
+        width: 92%;
+    }
+
+    .back {
+        left: 18px;
+    }
+
+    #musicButton {
+        right: 15px;
+        top: 18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     ARCHIVE LOADING SCREEN
+========================= -->
+
+<div id="archiveLoader">
+
+
+<div class="archive-loader-label">
+    CONCEPT ARTWORKS
+</div>
+
+<div class="archive-loader-title">
+    LOADING ARCHIVE
+</div>
+
+<div class="archive-loader-percentage">
+    <span id="loadingPercentage">0</span>%
+</div>
+
+<div class="archive-loader-line">
+
+    <div
+        class="archive-loader-progress"
+        id="archiveProgress"
+    ></div>
+
+</div>
+
+<div
+    class="archive-loader-status"
+    id="loadingStatus"
+>
+    INITIALIZING SYSTEM
+</div>
+
+
+</div>
+
+<!-- =========================
+     BACK
+========================= -->
+
+<a
+href="concepts.html"
+class="back"
+>
+← BACK TO CHARACTERS
+</a>
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio id="bgMusic" loop>
+
+<source
+    src="music.mp3"
+    type="audio/mpeg"
+>
+
+</audio>
+
+<button
+id="musicButton"
+onclick="toggleMusic()"
+>
+♪ MUSIC: OFF
+</button>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<div class="small-title">
+    CONCEPT ARTWORKS
+</div>
+
+<h1 class="jill-typewriter">
+    CLAIRE REDFIELD
+</h1>
+
+<div class="subtitle">
+    CONCEPT ARTWORKS
+</div>
+
+</header>
+
+<!-- =========================
+     CONTENT
+========================= -->
+
+<main class="content">
+
+<h2 class="section-title">
+    CONCEPT ARTWORKS
+</h2>
+
+<div class="wallpaper-grid">
+
+    <!-- WALLPAPER 01 -->
+
+    <div
+        class="wallpaper"
+        onclick="openImage('images/29.jpg')"
+    >
+
+        <img
+            src="images/29.jpg"
+            alt="Claire Redfield Concept Artwork 1"
+        >
+
+        <div class="wallpaper-number">
+            01 / CLAIRE REDFIELD
+        </div>
+
+    </div>
+
+
+    <!-- WALLPAPER 02 -->
+
+    <div
+        class="wallpaper"
+        onclick="openImage('images/cv.jpg')"
+    >
+
+        <img
+            src="images/cv.jpg"
+            alt="Claire Redfield Concept Artwork 2"
+        >
+
+        <div class="wallpaper-number">
+            02 / CLAIRE REDFIELD
+        </div>
+
+    </div>
+
+
+    <!-- WALLPAPER 03 -->
+
+    <div
+        class="wallpaper"
+        onclick="openImage('images/dir.jpg')"
+    >
+
+        <img
+            src="images/dir.jpg"
+            alt="Claire Redfield Concept Artwork 3"
+        >
+
+        <div class="wallpaper-number">
+            03 / CLAIRE REDFIELD
+        </div>
+
+    </div>
+
+
+    <!-- WALLPAPER 04 -->
+
+    <div
+        class="wallpaper"
+        onclick="openImage('images/rv.jpg')"
+    >
+
+        <img
+            src="images/rv.jpg"
+            alt="Claire Redfield Concept Artwork 4"
+        >
+
+        <div class="wallpaper-number">
+            04 / CLAIRE REDFIELD
+        </div>
+
+    </div>
+
+
+    <!-- WALLPAPER 05 -->
+
+    <div
+        class="wallpaper"
+        onclick="openImage('images/twi.jpg')"
+    >
+
+        <img
+            src="images/twi.jpg"
+            alt="Claire Redfield Concept Artwork 5"
+        >
+
+        <div class="wallpaper-number">
+            05 / CLAIRE REDFIELD
+        </div>
+
+    </div>
+
+
+    <!-- WALLPAPER 06 -->
+
+    <div
+        class="wallpaper"
+        onclick="openImage('images/mam.jpg')"
+    >
+
+        <img
+            src="images/mam.jpg"
+            alt="Claire Redfield Concept Artwork 6"
+        >
+
+        <div class="wallpaper-number">
+            06 / CLAIRE REDFIELD
+        </div>
+
+ 
+</div>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+BIOHAZARD: HEROINES —
+CLAIRE REDFIELD
+
+</footer>
+
+<!-- =========================
+     FULLSCREEN IMAGE VIEWER
+========================= -->
+
+<div
+    id="imageViewer"
+    onclick="closeImage()"
+>
+
+<div class="close-viewer">
+    CLICK ANYWHERE TO CLOSE
+</div>
+
+<img
+    id="largeImage"
+    src=""
+    alt="Claire Redfield Concept Artwork"
+>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* =========================
+   MUSIC SYSTEM
+========================= */
+
+const music = document.getElementById("bgMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play();
+
+        musicButton.textContent =
+            "♪ MUSIC: ON";
+
+    } else {
+
+        music.pause();
+
+        musicButton.textContent =
+            "♪ MUSIC: OFF";
+
+    }
+
+}
+
+
+/* =========================
+   IMAGE VIEWER
+========================= */
+
+function openImage(image) {
+
+    document.getElementById("largeImage").src = image;
+
+    document.getElementById("imageViewer").style.display = "flex";
+
+}
+
+
+function closeImage() {
+
+    document.getElementById("imageViewer").style.display = "none";
+
+    document.getElementById("largeImage").src = "";
+
+}
+
+
+/* =========================
+   ESCAPE TO CLOSE
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeImage();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   ARCHIVE LOADING SCREEN
+========================= */
+
+const archiveLoader =
+    document.getElementById(
+        "archiveLoader"
+    );
+
+const archiveProgress =
+    document.getElementById(
+        "archiveProgress"
+    );
+
+const loadingPercentage =
+    document.getElementById(
+        "loadingPercentage"
+    );
+
+const loadingStatus =
+    document.getElementById(
+        "loadingStatus"
+    );
+
+
+let loadingValue = 0;
+
+
+const loadingStatuses = [
+
+    {
+        percent: 15,
+        text: "INITIALIZING SYSTEM"
+    },
+
+    {
+        percent: 35,
+        text: "ACCESSING ARCHIVE"
+    },
+
+    {
+        percent: 55,
+        text: "LOADING WALLPAPERS"
+    },
+
+    {
+        percent: 75,
+        text: "VERIFYING DATA"
+    },
+
+    {
+        percent: 90,
+        text: "PREPARING ARCHIVE"
+    },
+
+    {
+        percent: 100,
+        text: "ARCHIVE READY"
+    }
+
+];
+
+
+const loadingInterval =
+    setInterval(function() {
+
+        loadingValue++;
+
+
+        loadingPercentage.textContent =
+            loadingValue;
+
+
+        archiveProgress.style.width =
+            loadingValue + "%";
+
+
+        for (
+            let i = loadingStatuses.length - 1;
+            i >= 0;
+            i--
+        ) {
+
+            if (
+                loadingValue >=
+                loadingStatuses[i].percent
+            ) {
+
+                loadingStatus.textContent =
+                    loadingStatuses[i].text;
+
+                break;
+
+            }
+
+        }
+
+
+        if (loadingValue >= 100) {
+
+            clearInterval(
+                loadingInterval
+            );
+
+
+            setTimeout(function() {
+
+                archiveLoader.classList.add(
+                    "hidden"
+                );
+
+            }, 450);
+
+        }
+
+    }, 25);
+
+
+</script>
+
+</body>
+
+</html>

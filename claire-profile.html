@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Claire Redfield | BIOHAZARD: HEROINES</title>
+
+<style>
+
+/* =========================================
+GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #2e0813;
+    color: #eeeeee;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+
+/* =========================================
+HEADER
+========================================= */
+
+header {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(46, 8, 19, 0.88),
+            rgba(20, 3, 9, 0.97)
+        ),
+        radial-gradient(
+            circle at center,
+            #7a1832,
+            #2e0813 70%
+        );
+
+    border-bottom: 1px solid #8f1735;
+
+    box-shadow:
+        0 0 25px rgba(180, 20, 60, 0.35);
+}
+
+.header-title {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 8px #d9365f,
+        0 0 20px rgba(210, 30, 75, 0.7);
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 4px;
+    color: #ff5278;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+BACK BUTTON
+========================================= */
+
+.back-button {
+    display: inline-block;
+    margin: 25px 0 0 3%;
+    padding: 12px 22px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #8f1735;
+    background: rgba(50, 5, 17, 0.75);
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #70132a;
+    box-shadow:
+        0 0 15px rgba(255, 50, 100, 0.4);
+}
+
+
+/* =========================================
+MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 10px 16px;
+    background: rgba(35, 3, 11, 0.92);
+    color: #ffffff;
+    border: 1px solid #8f1735;
+    border-radius: 4px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: #70132a;
+    box-shadow:
+        0 0 15px rgba(255, 50, 100, 0.45);
+}
+
+
+/* =========================================
+MAIN PROFILE
+========================================= */
+
+.profile-wrapper {
+    width: min(1450px, 94%);
+    margin: 70px auto;
+}
+
+
+/* =========================================
+IMAGE + RIGHT INFORMATION
+========================================= */
+
+.profile-main {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    gap: 35px;
+    align-items: start;
+}
+
+
+/* =========================================
+CLAIRE IMAGE
+========================================= */
+
+.profile-image {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 700px;
+    padding: 0;
+}
+
+.profile-image img {
+    display: block;
+
+    /*
+       NATURAL IMAGE PROPORTIONS
+
+       No crop.
+       No forced width.
+       No object-fit: cover.
+       No artificial zoom.
+    */
+
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 850px;
+    object-fit: contain;
+
+    border: 1px solid #8f1735;
+
+    box-shadow:
+        0 0 18px rgba(190, 25, 65, 0.4),
+        0 0 45px rgba(100, 5, 25, 0.25);
+}
+
+
+/* =========================================
+RIGHT INFORMATION
+========================================= */
+
+.profile-info {
+    padding: 8px 20px 0 15px;
+}
+
+.section {
+    margin-bottom: 34px;
+}
+
+.section h2 {
+    margin: 0 0 13px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #ff5278;
+    border-bottom: 1px solid #70132a;
+    padding-bottom: 8px;
+
+    text-shadow:
+        0 0 8px rgba(255, 55, 105, 0.45);
+}
+
+.section p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #dddddd;
+}
+
+.section ul {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.section li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #dddddd;
+}
+
+.section strong {
+    color: #ffffff;
+}
+
+.occupation {
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+}
+
+
+/* =========================================
+LOWER CONTENT
+========================================= */
+
+.lower-content {
+    margin-top: 65px;
+}
+
+.lower-section {
+    margin-bottom: 55px;
+}
+
+.lower-section h2 {
+    margin: 0 0 18px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: #ff5278;
+    border-bottom: 1px solid #70132a;
+    padding-bottom: 10px;
+
+    text-shadow:
+        0 0 9px rgba(255, 55, 105, 0.45);
+}
+
+.lower-section h3 {
+    margin: 25px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+
+/* =========================================
+TABLES
+========================================= */
+
+.appearances-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(35, 3, 11, 0.85);
+}
+
+.appearances-table th,
+.appearances-table td {
+    padding: 14px 16px;
+    border: 1px solid #591024;
+    text-align: left;
+    font-size: 16px;
+}
+
+.appearances-table th {
+    color: #ff5278;
+    background: rgba(120, 15, 45, 0.22);
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.appearances-table td {
+    color: #dddddd;
+}
+
+.appearances-table tr:hover {
+    background: rgba(150, 20, 55, 0.18);
+}
+
+
+/* =========================================
+GOOGLE LINKS
+========================================= */
+
+.game-link {
+    color: #eeeeee;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.game-link:hover {
+    color: #ff5278;
+
+    text-shadow:
+        0 0 7px rgba(255, 50, 100, 0.75);
+}
+
+
+/* =========================================
+CONTRIBUTOR ICONS + LINKS
+========================================= */
+
+.contributor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contributor img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 1px solid #8f1735;
+    flex-shrink: 0;
+    display: block;
+    pointer-events: none;
+}
+
+.contributor a {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contributor a:hover {
+    color: #ff5278;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+FUN FACTS
+========================================= */
+
+.fun-facts {
+    padding-left: 25px;
+}
+
+.fun-facts li {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dddddd;
+}
+
+
+/* =========================================
+OUTFIT COLLECTION
+========================================= */
+
+.outfit-collection {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.outfit-collection img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1100px;
+    border: 1px solid #8f1735;
+
+    box-shadow:
+        0 0 18px rgba(190, 25, 65, 0.35),
+        0 0 40px rgba(100, 5, 25, 0.2);
+}
+
+
+/* =========================================
+FOOTER
+========================================= */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+    border-top: 1px solid #591024;
+}
+
+
+/* =========================================
+LOADING SCREEN
+========================================= */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #2e0813;
+    transition: opacity 0.8s ease;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 55px);
+    letter-spacing: 6px;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #d9365f,
+        0 0 25px rgba(210, 30, 75, 0.65);
+
+    animation: loadingPulse 1.5s infinite alternate;
+}
+
+.loading-line {
+    width: 230px;
+    height: 2px;
+    margin: 25px auto 0;
+    background: #d9365f;
+
+    box-shadow:
+        0 0 12px #d9365f;
+
+    animation: loadingLine 1.4s infinite;
+}
+
+@keyframes loadingPulse {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes loadingLine {
+    0% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+}
+
+
+/* =========================================
+SCROLL / REVEAL ANIMATIONS
+========================================= */
+
+.profile-image,
+.profile-info .section,
+.lower-section {
+    opacity: 0;
+    transform: translateY(45px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.profile-image {
+    transform: translateX(-60px);
+}
+
+.profile-info .section {
+    transform: translateX(60px);
+}
+
+.lower-section {
+    transform: translateY(55px);
+}
+
+.profile-image.revealed,
+.profile-info .section.revealed,
+.lower-section.revealed {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+
+/* =========================================
+STAGGER ANIMATION
+========================================= */
+
+.profile-info .section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.profile-info .section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.profile-info .section:nth-child(3) {
+    transition-delay: 0.25s;
+}
+
+.profile-info .section:nth-child(4) {
+    transition-delay: 0.35s;
+}
+
+.lower-section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.lower-section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+
+/* =========================================
+REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-image,
+    .profile-info .section,
+    .lower-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =========================================
+MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+    .profile-main {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        min-height: auto;
+        margin-bottom: 30px;
+    }
+
+    .profile-image img {
+        max-width: 95%;
+        max-height: 750px;
+    }
+
+    .profile-info {
+        padding: 0;
+    }
+
+    .header-title {
+        letter-spacing: 4px;
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-wrapper {
+        width: 92%;
+        margin-top: 40px;
+    }
+
+    .profile-image img {
+        max-width: 100%;
+        max-height: 650px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .section p,
+    .section li,
+    .fun-facts li,
+    .appearances-table th,
+    .appearances-table td {
+        font-size: 14px;
+    }
+
+    .music-button {
+        top: 10px;
+        right: 10px;
+    }
+
+    .contributor {
+        gap: 8px;
+    }
+
+    .contributor img {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =========================================
+LOADING SCREEN
+========================================= -->
+
+<div id="loading-screen">
+
+    <div class="loading-content">
+
+        <div class="loading-title">
+            BIOHAZARD: HEROINES
+        </div>
+
+        <div class="loading-line"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+MUSIC
+========================================= -->
+
+<audio id="backgroundMusic" loop>
+
+    <source src="music.mp3" type="audio/mpeg">
+
+</audio>
+
+<button class="music-button" onclick="toggleMusic()">
+♪ MUSIC
+</button>
+
+
+<!-- =========================================
+BACK TO CHARACTERS
+========================================= -->
+
+<a href="characters.html" class="back-button">
+    ← BACK TO CHARACTERS
+</a>
+
+
+<!-- =========================================
+HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-title">
+
+        <span id="typewriter"></span>
+
+        <span class="cursor">|</span>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+PROFILE
+========================================= -->
+
+<main class="profile-wrapper">
+
+
+<!-- =====================================
+    IMAGE + RIGHT SIDE INFO
+====================================== -->
+
+<div class="profile-main">
+
+
+    <!-- LEFT: CLAIRE IMAGE -->
+
+    <div class="profile-image">
+
+        <img
+            src="images/gc.jpg"
+            alt="Claire Redfield"
+        >
+
+    </div>
+
+
+    <!-- RIGHT: BIO / FEATS / SKILLS / OCCUPATION -->
+
+    <div class="profile-info">
+
+
+        <!-- BIO -->
+
+        <section class="section">
+
+            <h2>BIO</h2>
+
+            <p>
+
+                Claire Redfield is a humanitarian activist and a
+                central figure in the fight against bioterrorism.
+                After travelling to Raccoon City in search of her
+                brother Chris, she became one of the few survivors
+                of the outbreak. Her experiences on Rockfort Island
+                and in later bioterror incidents strengthened her
+                determination to protect innocent people. Known for
+                her compassion, courage, independence, and
+                resourcefulness, Claire continues to help victims
+                through her work with TerraSave.
+
+            </p>
+
+        </section>
+
+
+        <!-- FEATS -->
+
+        <section class="section">
+
+            <h2>FEATS</h2>
+
+            <ul>
+
+                <li>
+                    Survived the
+                    <strong>Raccoon City outbreak</strong>
+                </li>
+
+                <li>
+                    Escaped the
+                    <strong>Rockfort Island incident</strong>
+                    and the Antarctic facility
+                </li>
+
+                <li>
+                    Protected and helped rescue
+                    <strong>Sherry Birkin</strong>
+                    during the Raccoon City outbreak
+                </li>
+
+                <li>
+                    Survived the
+                    <strong>T-Veronica outbreak</strong>
+                </li>
+
+                <li>
+                    Helped rescue hostages during the
+                    <strong>Penamstan incident</strong>
+                    in <em>Resident Evil: Infinite Darkness</em>
+                </li>
+
+                <li>
+                    Survived the
+                    <strong>Alcatraz outbreak</strong>
+                    in <em>Resident Evil: Death Island</em>
+                </li>
+
+                <li>
+                    Played a major role in exposing bioterrorism
+                    and protecting civilians through TerraSave
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- SKILLS -->
+
+        <section class="section">
+
+            <h2>SKILLS</h2>
+
+            <ul>
+
+                <li>
+                    <strong>Highly Resourceful &amp; Adaptable</strong>
+                </li>
+
+                <li>
+                    <strong>Skilled Combatant</strong>
+                </li>
+
+                <li>
+                    <strong>Firearms Proficiency</strong>
+                </li>
+
+                <li>
+                    <strong>Strong Survival Skills</strong>
+                </li>
+
+                <li>
+                    <strong>Experienced in Handling Biohazard Threats</strong>
+                </li>
+
+                <li>
+                    <strong>Mechanical Knowledge</strong>
+                    and motorcycle expertise
+                </li>
+
+                <li>
+                    <strong>Humanitarian Work</strong>
+                    and civilian protection
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- OCCUPATION -->
+
+        <section class="section">
+
+            <h2>OCCUPATION</h2>
+
+            <p class="occupation">
+
+                <strong>Humanitarian / Activist</strong><br>
+
+                <strong>TerraSave Member</strong>
+
+            </p>
+
+        </section>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+    LOWER CONTENT
+====================================== -->
+
+<div class="lower-content">
+
+
+<!-- =================================
+            APPEARANCES
+================================== -->
+
+<section class="lower-section">
+
+    <h2>APPEARANCES</h2>
+
+    <table class="appearances-table">
+
+        <tr>
+            <th>Year</th>
+            <th>Title</th>
+        </tr>
+
+        <tr>
+            <td><strong>1998</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+2+1998" target="_blank">
+                    <em>Resident Evil 2</em>
+                </a>
+                — <strong>First Appearance</strong>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2000</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Code+Veronica" target="_blank">
+                    <em>Resident Evil – Code: Veronica</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2001</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Survivor+2+Code+Veronica" target="_blank">
+                    <em>Resident Evil Survivor 2 – Code: Veronica</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2008</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Degeneration+2008" target="_blank">
+                    <em>Resident Evil: Degeneration</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2009</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+The+Darkside+Chronicles" target="_blank">
+                    <em>Resident Evil: The Darkside Chronicles</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2011</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+The+Mercenaries+3D" target="_blank">
+                    <em>Resident Evil: The Mercenaries 3D</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2012</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Operation+Raccoon+City" target="_blank">
+                    <em>Resident Evil: Operation Raccoon City</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2015</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Revelations+2" target="_blank">
+                    <em>Resident Evil: Revelations 2</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2019</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+2+Remake+2019" target="_blank">
+                    <em>Resident Evil 2 (Remake)</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2021</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Infinite+Darkness" target="_blank">
+                    <em>Resident Evil: Infinite Darkness</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2022</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+ReVerse" target="_blank">
+                    <em>Resident Evil Re:Verse</em>
+                </a>
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>2023</strong></td>
+            <td>
+                <a class="game-link" href="https://www.google.com/search?q=Resident+Evil+Death+Island" target="_blank">
+                    <em>Resident Evil: Death Island</em>
+                </a>
+            </td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- =================================
+             FUN FACTS
+================================== -->
+
+<section class="lower-section">
+
+    <h2>FUN FACTS</h2>
+
+    <ul class="fun-facts">
+
+        <li>
+      Her RE2 Remake bike is a <strong>Harley-Davidson<strong>. Specifically, a <strong>Harley-Davidson FXSTB Night Train<strong>. 
+         Capcom even collaborated with Harley-Davidson for the game.
+        </li>
+
+        <li>
+            Before the Raccoon City outbreak, Claire was a
+            <strong>college student and motorcycle enthusiast</strong>.
+        </li>
+
+        <li>
+            Claire was originally developed from a scrapped
+            <strong><em>Resident Evil 1.5</em></strong> character
+            named Elza Walker.
+        </li>
+
+        <li>
+            Unlike many other protagonists, Claire began her journey
+            without formal military or law-enforcement training.
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- =================================
+             VOICE ACTOR EVOLUTION
+================================== -->
+
+<section class="lower-section">
+
+    <h2>VOICE ACTOR EVOLUTION</h2>
+
+    <table class="appearances-table">
+
+        <tr>
+            <th>Game / Appearance</th>
+            <th>English Voice Performer</th>
+        </tr>
+
+        <tr>
+            <td>
+                <em>
+                    Resident Evil 2 (1998), Code Veronica (2000),
+                    Survivor 2 : Code Veronica (2001),
+                    Degeneration (2008), Darkside Chronicles (2009),
+                    Mercenaries 3D (2011), Operation Raccoon City (2012)
+                </em>
+            </td>
+
+            <td>
+                <div class="contributor">
+                    <img src="images/alyson.jpg" alt="Alyson Court portrait">
+                    <a href="https://www.google.com/search?q=Alyson+Court" target="_blank" rel="noopener noreferrer">
+                        Alyson Court
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <em>Resident Evil 2</em> (2019 Remake),
+                <em>Infinite Darkness</em> (2021),
+                <em>Death Island</em> (2023)
+            </td>
+
+            <td>
+                <div class="contributor">
+                    <img src="images/steph.jpg" alt="Stephanie Panisello portrait">
+                    <a href="https://www.google.com/search?q=Stephanie+Panisello" target="_blank" rel="noopener noreferrer">
+                        Stephanie Panisello
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+    <p class="timeline-note">
+        Japanese voice performance:
+        <span class="contributor">
+            <img src="images/yuko.jpg" alt="Yūko Kaida portrait">
+            <a href="https://www.google.com/search?q=Yuko+Kaida" target="_blank" rel="noopener noreferrer">
+                Yūko Kaida
+            </a>
+        </span>
+        has voiced Claire in Japanese-language versions of the games.
+    </p>
+
+</section>
+
+
+<!-- =================================
+             FACE MODELS
+================================== -->
+
+<section class="lower-section">
+
+    <h2>FACE MODELS</h2>
+
+    <table class="appearances-table">
+
+        <tr>
+            <th>Game / Appearance</th>
+            <th>Contributor</th>
+            <th>Contribution</th>
+        </tr>
+
+        <tr>
+            <td>
+                <em>The Darkside Chronicles</em> (2009),
+                <em>The Mercenaries 3D</em> (2011),
+                <em>Operation Raccoon City</em> (2012)
+            </td>
+
+            <td>
+                <div class="contributor">
+                    <img src="images/cait.jpg" alt="Caitlin Mispagel portrait">
+                    <a href="https://www.google.com/search?q=Caitlin+Mispagel" target="_blank" rel="noopener noreferrer">
+                        Caitlin Mispagel
+                    </a>
+                </div>
+            </td>
+
+            <td>Face Model/Likeness</td>
+        </tr>
+
+        <tr>
+            <td>
+                <em>Resident Evil: Degeneration</em> (2008)
+            </td>
+
+            <td>
+                <div class="contributor">
+                    <img src="images/lori.jpg" alt="Lori Rom portrait">
+                    <a href="https://www.google.com/search?q=Lori+Rom" target="_blank" rel="noopener noreferrer">
+                        Lori Rom
+                    </a>
+                </div>
+            </td>
+
+            <td>Face Model/Likeness</td>
+        </tr>
+
+        <tr>
+            <td>
+                <em>Resident Evil 2</em> (Remake 2019)
+            </td>
+
+            <td>
+                <div class="contributor">
+                    <img src="images/mcewen.jpg" alt="Jordan McEwen portrait">
+                    <a href="https://www.google.com/search?q=Jordan+McEwen" target="_blank" rel="noopener noreferrer">
+                        Jordan McEwen
+                    </a>
+                </div>
+            </td>
+
+            <td>Face Model/Likeness</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+
+<!-- =================================
+     HISTORY 
+================================== -->
+
+<section class="lower-section claire-villain-timeline"
+    style="overflow:hidden;">
+
+    <div class="timeline-heading">
+
+        <h2>HISTORY / VILLAIN TIMELINE</h2>
+
+        <p>
+            Claire Redfield's major encounters throughout
+            Resident Evil history
+        </p>
+
+    </div>
+
+
+    <div style="
+        width:100%;
+        overflow-x:auto;
+        overflow-y:hidden;
+        padding:65px 15px 25px;
+        box-sizing:border-box;
+        scrollbar-width:thin;
+        scrollbar-color:#a52c4c #17070d;
+    ">
+
+        <div style="
+            display:flex;
+            flex-direction:row;
+            flex-wrap:nowrap;
+            align-items:flex-start;
+            gap:36px;
+            width:max-content;
+            min-width:100%;
+            position:relative;
+            padding:0 15px;
+            box-sizing:border-box;
+        ">
+
+            <!-- CONTINUOUS TIMELINE LINE -->
+
+            <div style="
+                position:absolute;
+                top:39px;
+                left:15px;
+                right:15px;
+                height:2px;
+                background:#a52c4c;
+                box-shadow:0 0 8px #a52c4c;
+            "></div>
+
+
+            <!-- 1998: RESIDENT EVIL 2 -->
+
+            <div style="
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                flex:0 0 250px;
+                width:250px;
+            ">
+
+                <div style="
+                    height:55px;
+                    position:relative;
+                    display:flex;
+                    justify-content:center;
+                ">
+                    <span style="
+                        color:#ff6688;
+                        font-size:17px;
+                        font-weight:bold;
+                        letter-spacing:2px;
+                    ">1998</span>
+
+                    <div style="
+                        position:absolute;
+                        top:32px;
+                        width:13px;
+                        height:13px;
+                        border:2px solid #ff6688;
+                        border-radius:50%;
+                        background:#17070d;
+                        box-shadow:0 0 8px #ff6688;
+                        z-index:2;
+                    "></div>
+                </div>
+
+                <div style="
+                    background:#210b13;
+                    border:1px solid #743047;
+                    border-radius:5px;
+                    padding:16px;
+                    min-height:220px;
+                    box-sizing:border-box;
+                ">
+
+                    <h3 style="margin:0 0 14px;color:#fff;font-size:15px;">
+                        Resident Evil 2
+                    </h3>
+
+                    <div style="
+                        display:flex;
+                        flex-wrap:wrap;
+                        gap:12px;
+                    ">
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/chief.jpg" alt="Chief Brian Irons"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Chief Irons</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/william.jpg" alt="William Birkin"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">William Birkin</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/x.jpg" alt="Mr. X"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Mr. X</span>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top:1px solid #663044;margin-top:14px;padding-top:11px;">
+                        <strong style="font-size:10px;letter-spacing:2px;color:#ff6688;">MISSION</strong>
+                        <p style="font-size:12px;line-height:1.6;color:#f5dce4;margin:7px 0 0;">
+                            Survive the Raccoon City outbreak,
+                            escape the police station, and protect
+                            Sherry Birkin.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 1998: CODE VERONICA -->
+
+            <div style="
+                position:relative;
+                display:flex;
+                flex-direction:column;
+                flex:0 0 250px;
+                width:250px;
+            ">
+
+                <div style="height:55px;position:relative;display:flex;justify-content:center;">
+                    <span style="color:#ff6688;font-size:17px;font-weight:bold;letter-spacing:2px;">1998</span>
+                    <div style="position:absolute;top:32px;width:13px;height:13px;border:2px solid #ff6688;border-radius:50%;background:#17070d;box-shadow:0 0 8px #ff6688;z-index:2;"></div>
+                </div>
+
+                <div style="background:#210b13;border:1px solid #743047;border-radius:5px;padding:16px;min-height:220px;box-sizing:border-box;">
+
+                    <h3 style="margin:0 0 14px;color:#fff;font-size:15px;">
+                        Resident Evil: Code Veronica
+                    </h3>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/alexia.jpg" alt="Alexia Ashford"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Alexia Ashford</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/alfred.jpg" alt="Alfred Ashford"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Alfred Ashford</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/wessy.jpg" alt="Albert Wesker"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Albert Wesker</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/alexander.jpg" alt="Alexander Ashford"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Alexander Ashford</span>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top:1px solid #663044;margin-top:14px;padding-top:11px;">
+                        <strong style="font-size:10px;letter-spacing:2px;color:#ff6688;">MISSION</strong>
+                        <p style="font-size:12px;line-height:1.6;color:#f5dce4;margin:7px 0 0;">
+                            Escape Rockfort Island, survive
+                            the Ashford family's experiments,
+                            and reunite with Chris Redfield.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 2005: DEGENERATION -->
+
+            <div style="position:relative;display:flex;flex-direction:column;flex:0 0 250px;width:250px;">
+
+                <div style="height:55px;position:relative;display:flex;justify-content:center;">
+                    <span style="color:#ff6688;font-size:17px;font-weight:bold;letter-spacing:2px;">2005</span>
+                    <div style="position:absolute;top:32px;width:13px;height:13px;border:2px solid #ff6688;border-radius:50%;background:#17070d;box-shadow:0 0 8px #ff6688;z-index:2;"></div>
+                </div>
+
+                <div style="background:#210b13;border:1px solid #743047;border-radius:5px;padding:16px;min-height:220px;box-sizing:border-box;">
+
+                    <h3 style="margin:0 0 14px;color:#fff;font-size:15px;">
+                        Resident Evil: Degeneration
+                    </h3>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/fred.jpg" alt="Frederick Downing"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Frederick Downing</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/curt.jpg" alt="Curtis Miller"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Curtis Miller</span>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top:1px solid #663044;margin-top:14px;padding-top:11px;">
+                        <strong style="font-size:10px;letter-spacing:2px;color:#ff6688;">MISSION</strong>
+                        <p style="font-size:12px;line-height:1.6;color:#f5dce4;margin:7px 0 0;">
+                            Investigate the Harvardville airport outbreak,
+                            uncover the WilPharma conspiracy,
+                            and stop the bioterrorist threat.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 2006: INFINITE DARKNESS -->
+
+            <div style="position:relative;display:flex;flex-direction:column;flex:0 0 250px;width:250px;">
+
+                <div style="height:55px;position:relative;display:flex;justify-content:center;">
+                    <span style="color:#ff6688;font-size:17px;font-weight:bold;letter-spacing:2px;">2006</span>
+                    <div style="position:absolute;top:32px;width:13px;height:13px;border:2px solid #ff6688;border-radius:50%;background:#17070d;box-shadow:0 0 8px #ff6688;z-index:2;"></div>
+                </div>
+
+                <div style="background:#210b13;border:1px solid #743047;border-radius:5px;padding:16px;min-height:220px;box-sizing:border-box;">
+
+                    <h3 style="margin:0 0 14px;color:#fff;font-size:15px;">
+                        Resident Evil: Infinite Darkness
+                    </h3>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/jason.jpg" alt="Jason"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Jason</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/wil.jpg" alt="Secretary Wilson"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Secretary Wilson</span>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top:1px solid #663044;margin-top:14px;padding-top:11px;">
+                        <strong style="font-size:10px;letter-spacing:2px;color:#ff6688;">MISSION</strong>
+                        <p style="font-size:12px;line-height:1.6;color:#f5dce4;margin:7px 0 0;">
+                            Investigate the suspicious biological incidents,
+                            uncover the government's conspiracy,
+                            and expose Wilson's involvement.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 2011: REVELATIONS 2 -->
+
+            <div style="position:relative;display:flex;flex-direction:column;flex:0 0 250px;width:250px;">
+
+                <div style="height:55px;position:relative;display:flex;justify-content:center;">
+                    <span style="color:#ff6688;font-size:17px;font-weight:bold;letter-spacing:2px;">2011</span>
+                    <div style="position:absolute;top:32px;width:13px;height:13px;border:2px solid #ff6688;border-radius:50%;background:#17070d;box-shadow:0 0 8px #ff6688;z-index:2;"></div>
+                </div>
+
+                <div style="background:#210b13;border:1px solid #743047;border-radius:5px;padding:16px;min-height:220px;box-sizing:border-box;">
+
+                    <h3 style="margin:0 0 14px;color:#fff;font-size:15px;">
+                        Resident Evil: Revelations 2
+                    </h3>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/alex.jpg" alt="Alex Wesker"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Alex Wesker</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/neil.jpg" alt="Neil Fisher"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Neil Fisher</span>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top:1px solid #663044;margin-top:14px;padding-top:11px;">
+                        <strong style="font-size:10px;letter-spacing:2px;color:#ff6688;">MISSION</strong>
+                        <p style="font-size:12px;line-height:1.6;color:#f5dce4;margin:7px 0 0;">
+                            Escape the island, survive the experiments,
+                            and uncover Alex Wesker's consciousness
+                            transfer project.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- 2015: DEATH ISLAND -->
+
+            <div style="position:relative;display:flex;flex-direction:column;flex:0 0 250px;width:250px;">
+
+                <div style="height:55px;position:relative;display:flex;justify-content:center;">
+                    <span style="color:#ff6688;font-size:17px;font-weight:bold;letter-spacing:2px;">2015</span>
+                    <div style="position:absolute;top:32px;width:13px;height:13px;border:2px solid #ff6688;border-radius:50%;background:#17070d;box-shadow:0 0 8px #ff6688;z-index:2;"></div>
+                </div>
+
+                <div style="background:#210b13;border:1px solid #743047;border-radius:5px;padding:16px;min-height:220px;box-sizing:border-box;">
+
+                    <h3 style="margin:0 0 14px;color:#fff;font-size:15px;">
+                        Resident Evil: Death Island
+                    </h3>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/dyl.jpg" alt="Dylan Blake"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Dylan Blake</span>
+                        </div>
+
+                        <div style="width:65px;text-align:center;">
+                            <img src="images/maria.jpg" alt="Maria Gomez"
+                                style="width:48px;height:48px;object-fit:cover;border-radius:4px;display:block;margin:auto;pointer-events:none;">
+                            <span style="font-size:10px;color:#f5dce4;">Maria Gomez</span>
+                        </div>
+
+                    </div>
+
+                    <div style="border-top:1px solid #663044;margin-top:14px;padding-top:11px;">
+                        <strong style="font-size:10px;letter-spacing:2px;color:#ff6688;">MISSION</strong>
+                        <p style="font-size:12px;line-height:1.6;color:#f5dce4;margin:7px 0 0;">
+                            Investigate Alcatraz Island, confront
+                            Dylan Blake and Maria Gomez, and stop
+                            the bioterrorist threat.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+        OUTFIT COLLECTION
+================================== -->
+
+<section class="lower-section">
+
+    <h2>OUTFIT COLLECTION</h2>
+
+    <div class="outfit-collection">
+
+        <img
+            src="images/Eleven Resident Evil Outfit Mannequins.png"
+            alt="Claire Redfield outfit collection displayed on eleven mannequins"
+        >
+
+    </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =========================================
+FOOTER
+========================================= -->
+
+<footer>
+
+    BIOHAZARD: HEROINES
+    &nbsp;|&nbsp;
+    FAN-MADE PROJECT
+
+</footer>
+
+
+<script>
+
+
+/* =========================================
+LOADING SCREEN
+========================================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const loadingScreen =
+            document.getElementById("loading-screen");
+
+        loadingScreen.style.opacity = "0";
+
+        setTimeout(function() {
+
+            loadingScreen.style.display = "none";
+
+        }, 800);
+
+    }, 1200);
+
+});
+
+
+/* =========================================
+TYPEWRITER
+========================================= */
+
+const text = "CLAIRE REDFIELD";
+
+const typewriter =
+    document.getElementById("typewriter");
+
+let index = 0;
+
+let deleting = false;
+
+
+function typeEffect() {
+
+    if (!deleting) {
+
+        typewriter.textContent =
+            text.substring(0, index + 1);
+
+        index++;
+
+        if (index === text.length) {
+
+            setTimeout(function() {
+
+                deleting = true;
+
+                typeEffect();
+
+            }, 1800);
+
+            return;
+
+        }
+
+        setTimeout(typeEffect, 180);
+
+    }
+
+    else {
+
+        typewriter.textContent =
+            text.substring(0, index - 1);
+
+        index--;
+
+        if (index === 0) {
+
+            deleting = false;
+
+            setTimeout(typeEffect, 500);
+
+            return;
+
+        }
+
+        setTimeout(typeEffect, 100);
+
+    }
+
+}
+
+typeEffect();
+
+
+/* =========================================
+MUSIC
+========================================= */
+
+const music =
+    document.getElementById("backgroundMusic");
+
+let musicPlaying = false;
+
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+
+        music.pause();
+
+        musicPlaying = false;
+
+    }
+
+    else {
+
+        music.play().catch(function() {});
+
+        musicPlaying = true;
+
+    }
+
+}
+
+
+/* =========================================
+SCROLL / REVEAL ANIMATION
+========================================= */
+
+const revealElements = document.querySelectorAll(
+    ".profile-image, .profile-info .section, .lower-section"
+);
+
+const revealObserver = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("revealed");
+
+            } else {
+
+                entry.target.classList.remove("revealed");
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach(function(element) {
+
+    revealObserver.observe(element);
+
+});
+
+
+</script>
+
+</body>
+
+</html>

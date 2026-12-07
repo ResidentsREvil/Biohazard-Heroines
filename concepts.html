@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIOHAZARD: HEROINES — Characters</title>
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back {
+    position: fixed;
+
+    top: 25px;
+    left: 30px;
+
+    color: #777;
+
+    text-decoration: none;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    z-index: 20;
+
+    transition: .3s;
+}
+
+.back:hover {
+    color: #d71920;
+
+    text-shadow:
+        0 0 10px rgba(215,25,32,.5);
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+#musicButton {
+    position: fixed;
+
+    top: 22px;
+    right: 30px;
+
+    z-index: 20;
+
+    background: #080808;
+
+    color: #777;
+
+    border: 1px solid #444;
+
+    padding: 10px 16px;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+#musicButton:hover,
+#musicButton.active {
+    color: #d71920;
+
+    border-color: #d71920;
+
+    box-shadow:
+        0 0 15px rgba(215,25,32,.25);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+
+    padding: 105px 20px 55px;
+
+    border-bottom: 1px solid #242424;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(120,20,25,.14),
+            transparent 65%
+        );
+}
+
+.small-title {
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   TYPEWRITER TITLE
+========================= */
+
+h1 {
+    display: inline-block;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    width: 0;
+
+    border-right: 3px solid #d71920;
+
+    color: #d71920;
+
+    font-size: clamp(45px, 7vw, 80px);
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 10px rgba(215,25,32,.55);
+
+    animation:
+        archiveTyping 5s steps(18, end) infinite,
+        cursorBlink .7s step-end infinite;
+}
+
+
+/* =========================
+   SUBTITLE
+========================= */
+
+.subtitle {
+    color: #777;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    margin-top: 18px;
+}
+
+
+/* =========================
+   CHARACTER SECTION
+========================= */
+
+.character-section {
+    width: 88%;
+
+    max-width: 1100px;
+
+    margin: 70px auto 110px;
+
+    text-align: center;
+}
+
+.section-label {
+    color: #d71920;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 28px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+}
+
+.section-description {
+    max-width: 650px;
+
+    margin: 0 auto 50px;
+
+    color: #777;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CHARACTER GRID
+========================= */
+
+.character-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(280px, 1fr));
+
+    gap: 30px;
+
+    max-width: 900px;
+
+    margin: auto;
+}
+
+
+/* =========================
+   SCROLL / REVEAL
+========================= */
+
+.reveal-left {
+    opacity: 0;
+
+    transform: translateX(-110px);
+
+    transition:
+        opacity 1s ease,
+        transform 1.15s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal-right {
+    opacity: 0;
+
+    transform: translateX(110px);
+
+    transition:
+        opacity 1s ease,
+        transform 1.15s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal-left.active,
+.reveal-right.active {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* =========================
+   REVEAL DELAYS
+========================= */
+
+.delay-1 {
+    transition-delay: .15s;
+}
+
+.delay-2 {
+    transition-delay: .30s;
+}
+
+.delay-3 {
+    transition-delay: .45s;
+}
+
+
+/* =========================
+   CHARACTER CARD
+========================= */
+
+.character-card {
+    position: relative;
+
+    display: block;
+
+    height: 500px;
+
+    overflow: hidden;
+
+    background: #111;
+
+    border: 1px solid #333;
+
+    text-decoration: none;
+
+    color: white;
+
+    box-shadow:
+        0 0 35px rgba(0,0,0,.8);
+
+    transition:
+        transform .5s ease,
+        border-color .5s ease,
+        box-shadow .5s ease;
+}
+
+
+/* =========================
+   CARD IMAGE
+========================= */
+
+.character-card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform .7s ease,
+        opacity .5s ease,
+        filter .5s ease;
+}
+
+
+/* =========================
+   CARD OVERLAY
+========================= */
+
+.character-card::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.97),
+            rgba(0,0,0,.05) 65%
+        );
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* =========================
+   CARD INFO
+========================= */
+
+.character-info {
+    position: absolute;
+
+    z-index: 3;
+
+    left: 30px;
+    right: 30px;
+    bottom: 30px;
+
+    text-align: left;
+}
+
+.character-number {
+    color: #d71920;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 10px;
+}
+
+.character-name {
+    font-size: 30px;
+
+    letter-spacing: 4px;
+
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+        0 0 15px rgba(0,0,0,.9);
+}
+
+.character-role {
+    color: #aaa;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin-top: 10px;
+}
+
+.character-open {
+    display: inline-block;
+
+    margin-top: 17px;
+
+    padding: 11px 17px;
+
+    border: 1px solid #666;
+
+    color: #aaa;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    transition: .3s;
+}
+
+
+/* =========================
+   CARD HOVER
+========================= */
+
+.character-card:hover {
+    transform: translateY(-10px);
+
+    border-color: #d71920;
+
+    box-shadow:
+        0 0 40px rgba(215,25,32,.3);
+}
+
+.character-card:hover img {
+    transform: scale(1.05);
+
+    opacity: .55;
+
+    filter: brightness(.75);
+}
+
+.character-card:hover .character-open {
+    color: white;
+
+    background: #d71920;
+
+    border-color: #d71920;
+
+    box-shadow:
+        0 0 20px rgba(215,25,32,.25);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid #1c1c1c;
+
+    text-align: center;
+
+    padding: 45px;
+
+    color: #444;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+}
+
+
+/* =========================
+   TYPEWRITER
+========================= */
+
+@keyframes archiveTyping {
+
+    0% {
+        width: 0;
+    }
+
+    40% {
+        width: 100%;
+    }
+
+    60% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0;
+    }
+
+}
+
+
+/* =========================
+   CURSOR
+========================= */
+
+@keyframes cursorBlink {
+
+    50% {
+        border-color: transparent;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    #musicButton {
+        top: 70px;
+        right: 20px;
+    }
+
+    .back {
+        left: 20px;
+    }
+
+    header {
+        padding-top: 120px;
+    }
+
+    .character-section {
+        width: 92%;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card {
+        height: 450px;
+    }
+
+    .character-name {
+        font-size: 24px;
+    }
+
+    .reveal-left {
+        transform: translateX(-60px);
+    }
+
+    .reveal-right {
+        transform: translateX(60px);
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio
+    id="bgMusic"
+    src="music.mp3"
+    loop
+    preload="auto">
+</audio>
+
+
+<!-- =========================
+     BACK
+========================= -->
+
+<a
+    href="index.html"
+    class="back">
+
+    ← BACK TO HOME
+
+</a>
+
+
+<!-- =========================
+     MUSIC BUTTON
+========================= -->
+
+<button
+    id="musicButton"
+    type="button">
+
+    ♫ MUSIC: OFF
+
+</button>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="small-title">
+
+        BIOHAZARD: HEROINES
+
+    </div>
+
+
+    <h1>
+
+        CONCEPT ARTWORKS
+
+    </h1>
+
+
+    <div class="subtitle">
+
+        FEMALE PROTAGONISTS / BIOHAZARD HEROINES
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     CHARACTER SELECTION
+========================= -->
+
+<main class="character-section">
+
+
+    <div class="section-label reveal-left">
+
+        04 / CHARACTERS
+
+    </div>
+
+
+    <div class="section-title reveal-right">
+
+        BIOHAZARD WOMEN
+
+    </div>
+
+
+    <p class="section-description reveal-left">
+
+        EXPLORE THE ART BEHIND BIOHAZARD
+    </p>
+
+
+    <div class="character-grid">
+
+
+        <!-- =========================
+             JILL
+        ========================= -->
+
+        <a
+            href="conceptjill.html"
+            class="character-card reveal-left">
+
+            <img
+                src="images/jill1.jpg"
+                alt="Jill Valentine">
+
+
+            <div class="character-info">
+
+                <div class="character-number">
+
+                    01 / JILL
+
+                </div>
+
+
+                <div class="character-name">
+
+                    JILL VALENTINE
+
+                </div>
+
+
+                <div class="character-role">
+
+                    S.T.A.R.S. • BSAA
+
+                </div>
+
+
+                <div class="character-open">
+
+                    VIEW PROFILE →
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- =========================
+             ADA
+        ========================= -->
+
+        <a
+            href="conceptsada.html"
+            class="character-card reveal-right delay-1">
+
+            <img
+                src="images/du.jpg"
+                alt="Ada Wong">
+
+
+            <div class="character-info">
+
+                <div class="character-number">
+
+                    02 / ADA
+
+                </div>
+
+
+                <div class="character-name">
+
+                    ADA WONG
+
+                </div>
+
+
+                <div class="character-role">
+
+                    SPY • MERCENARY
+
+                </div>
+
+
+                <div class="character-open">
+
+                    VIEW PROFILE →
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- =========================
+             CLAIRE
+        ========================= -->
+
+        <a
+            href="conceptsclaire.html"
+            class="character-card reveal-left delay-2">
+
+            <img
+                src="images/bah.jpg"
+                alt="Claire Redfield">
+
+
+            <div class="character-info">
+
+                <div class="character-number">
+
+                    03 / CLAIRE
+
+                </div>
+
+
+                <div class="character-name">
+
+                    CLAIRE REDFIELD
+
+                </div>
+
+
+                <div class="character-role">
+
+                    HUMANITARIAN • TERRASAVE
+
+                </div>
+
+
+                <div class="character-open">
+
+                    VIEW PROFILE →
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- =========================
+             GRACE
+        ========================= -->
+
+        <a
+            href="conceptsgrace.html"
+            class="character-card reveal-right delay-3">
+
+            <img
+                src="images/grace ashcroft.jpg"
+                alt="Grace Ashcroft">
+
+
+            <div class="character-info">
+
+                <div class="character-number">
+
+                    04 / GRACE
+
+                </div>
+
+
+                <div class="character-name">
+
+                    GRACE ASHCROFT
+
+                </div>
+
+
+                <div class="character-role">
+
+                    FBI ANALYST
+
+                </div>
+
+
+                <div class="character-open">
+
+                    VIEW PROFILE →
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    BIOHAZARD: HEROINES —
+    CHARACTER ARCHIVE
+
+</footer>
+
+
+<script>
+
+
+/* =========================
+   MUSIC
+========================= */
+
+const music =
+    document.getElementById("bgMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+music.volume = 0.35;
+
+
+musicButton.addEventListener(
+    "click",
+    function(event) {
+
+        event.stopPropagation();
+
+
+        if (music.paused) {
+
+            music.play()
+                .then(function() {
+
+                    musicButton.textContent =
+                        "♫ MUSIC: ON";
+
+                    musicButton.classList.add(
+                        "active"
+                    );
+
+                })
+                .catch(function() {
+
+                    musicButton.textContent =
+                        "♫ MUSIC: ERROR";
+
+                });
+
+        } else {
+
+            music.pause();
+
+            musicButton.textContent =
+                "♫ MUSIC: OFF";
+
+            musicButton.classList.remove(
+                "active"
+            );
+
+        }
+
+    }
+);
+
+
+
+/* =========================
+   SCROLL / REVEAL
+========================= */
+
+const revealElements =
+    document.querySelectorAll(
+        ".reveal-left, .reveal-right"
+    );
+
+
+const revealObserver =
+    new IntersectionObserver(
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target.classList.add(
+                            "active"
+                        );
+
+                    } else {
+
+                        entry.target.classList.remove(
+                            "active"
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold: 0.15,
+
+            rootMargin:
+                "0px 0px -8% 0px"
+        }
+    );
+
+
+revealElements.forEach(
+    function(element) {
+
+        revealObserver.observe(
+            element
+        );
+
+    }
+);
+
+
+
+/* =========================
+   INITIAL REVEAL CHECK
+========================= */
+
+window.addEventListener(
+    "load",
+    function() {
+
+        revealElements.forEach(
+            function(element) {
+
+                const rect =
+                    element.getBoundingClientRect();
+
+
+                if (
+                    rect.top <
+                    window.innerHeight * .9
+                ) {
+
+                    element.classList.add(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

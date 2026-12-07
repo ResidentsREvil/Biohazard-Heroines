@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Biohazard Heroines Quiz</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080808;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    padding: 22px 50px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logo {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #d71920;
+    text-decoration: none;
+    text-shadow: 0 0 12px rgba(215,25,32,.4);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #999;
+    text-decoration: none;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #d71920;
+    text-shadow: 0 0 10px rgba(215,25,32,.6);
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.title-section {
+    text-align: center;
+    padding: 85px 20px 45px;
+}
+
+.title-section h1 {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: clamp(25px, 5vw, 48px);
+    letter-spacing: 5px;
+    color: #fff;
+    text-shadow:
+        0 0 8px rgba(215,25,32,.9),
+        0 0 20px rgba(215,25,32,.7),
+        0 0 45px rgba(215,25,32,.45);
+    min-height: 1.3em;
+}
+
+#typed-title::after {
+    content: "|";
+    color: #d71920;
+    margin-left: 5px;
+    animation: cursorBlink .7s infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.subtitle {
+    margin-top: 14px;
+    color: #888;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   QUIZ CONTAINER
+========================================= */
+
+.quiz-wrapper {
+    width: min(850px, 90%);
+    margin: 20px auto 100px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 15px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+#section-name {
+    color: #d71920;
+}
+
+.progress-track {
+    width: 100%;
+    height: 3px;
+    background: #252525;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #d71920;
+    box-shadow: 0 0 12px #d71920;
+    transition: width .4s ease;
+}
+
+.quiz-box {
+    background: linear-gradient(145deg, #111, #090909);
+    border: 1px solid #292929;
+    padding: 45px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.45);
+}
+
+.question-number {
+    color: #d71920;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+#question {
+    font-size: 23px;
+    line-height: 1.5;
+    font-weight: normal;
+    margin: 0 0 32px;
+}
+
+.answers {
+    display: grid;
+    gap: 13px;
+}
+
+.answer {
+    width: 100%;
+    text-align: left;
+    padding: 17px 20px;
+    background: #111;
+    border: 1px solid #333;
+    color: #bbb;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: #d71920;
+    color: white;
+    background: #19090a;
+    box-shadow: 0 0 15px rgba(215,25,32,.12);
+}
+
+.answer.correct {
+    border-color: #398b55;
+    background: rgba(35,100,55,.15);
+    color: #8fdaa5;
+}
+
+.answer.wrong {
+    border-color: #d71920;
+    background: rgba(150,15,20,.15);
+    color: #ff7777;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.feedback {
+    display: none;
+    margin-top: 25px;
+    padding: 18px;
+    background: #10090a;
+    border-left: 2px solid #d71920;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback strong {
+    color: white;
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.next-button,
+.replay-button {
+    padding: 14px 30px;
+    background: #b20f18;
+    border: 1px solid #d71920;
+    color: white;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.next-button:hover,
+.replay-button:hover {
+    background: #d71920;
+    box-shadow: 0 0 22px rgba(215,25,32,.4);
+}
+
+.next-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESULTS
+========================================= */
+
+.results {
+    display: none;
+    text-align: center;
+    padding: 55px 35px;
+    background: linear-gradient(145deg, #111, #090909);
+    border: 1px solid #333;
+}
+
+.results.show {
+    display: block;
+}
+
+.results h2 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 0 20px rgba(215,25,32,.6);
+}
+
+.final-score {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 65px;
+    color: #d71920;
+    margin: 25px 0;
+    text-shadow: 0 0 25px rgba(215,25,32,.5);
+}
+
+.results p {
+    color: #999;
+    line-height: 1.8;
+}
+
+.score-message {
+    color: #ddd !important;
+    margin: 25px 0;
+}
+
+.results .replay-button {
+    margin-top: 20px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 25px;
+    text-align: center;
+    color: #555;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+    header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 17px;
+    }
+
+    .title-section {
+        padding-top: 65px;
+    }
+
+    .title-section h1 {
+        letter-spacing: 2px;
+    }
+
+    .quiz-box {
+        padding: 25px 20px;
+    }
+
+    #question {
+        font-size: 19px;
+    }
+
+    .quiz-top {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">BIOHAZARD: HEROINES</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="characters.html">CHARACTER PROFILES</a>
+        <a href="trivia.html" class="active">TRIVIA</a>
+        <a href="index.html#trailers">TRAILERS</a>
+        <a href="about.html">ABOUT</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="title-section">
+    <h1><span id="typed-title"></span></h1>
+    <p class="subtitle">Let's test Ourselves!</p>
+</section>
+
+<div class="quiz-wrapper">
+
+    <div class="quiz-top">
+        <span id="section-name">JILL VALENTINE</span>
+        <span id="question-count">QUESTION 1 / 40</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <section class="quiz-box" id="quiz-box">
+
+        <div class="question-number" id="question-number">
+            QUESTION 01
+        </div>
+
+        <h2 id="question">Loading question...</h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="quiz-controls">
+            <button class="next-button" id="next-button" disabled>
+                NEXT QUESTION →
+            </button>
+        </div>
+
+    </section>
+
+    <section class="results" id="results">
+        <h2>QUIZ COMPLETED</h2>
+
+        <div class="final-score" id="final-score">0 / 40</div>
+
+        <p id="score-percentage"></p>
+
+        <p class="score-message" id="score-message"></p>
+
+        <button class="replay-button" onclick="restartQuiz()">
+            PLAY AGAIN ↻
+        </button>
+    </section>
+
+</div>
+
+</main>
+
+<footer>
+    BIOHAZARD: HEROINES © 2026
+</footer>
+
+<script>
+
+/* =========================================
+   TYPEWRITER TITLE
+========================================= */
+
+const titleText = "BIOHAZARD HEROINES QUIZ";
+const typedTitle = document.getElementById("typed-title");
+
+let titleIndex = 0;
+let deleting = false;
+
+function typeTitle() {
+
+    if (!deleting) {
+        typedTitle.textContent = titleText.substring(0, titleIndex + 1);
+        titleIndex++;
+
+        if (titleIndex === titleText.length) {
+            deleting = true;
+            setTimeout(typeTitle, 1800);
+            return;
+        }
+
+        setTimeout(typeTitle, 105);
+    }
+
+    else {
+        typedTitle.textContent = titleText.substring(0, titleIndex - 1);
+        titleIndex--;
+
+        if (titleIndex === 0) {
+            deleting = false;
+            setTimeout(typeTitle, 500);
+            return;
+        }
+
+        setTimeout(typeTitle, 55);
+    }
+}
+
+typeTitle();
+
+
+/* =========================================
+   QUIZ QUESTIONS
+   Order: Jill → Ada → Claire → Grace
+========================================= */
+
+const questions = [
+
+/* JILL VALENTINE */
+
+{
+    character: "JILL VALENTINE",
+    question: "Which special police unit was Jill Valentine a member of?",
+    options: ["S.T.A.R.S.", "U.B.C.S.", "BSAA", "H.C.F."],
+    answer: 0,
+    explanation: "Jill was a member of the Special Tactics and Rescue Service, or S.T.A.R.S., in the Raccoon City Police Department."
+},
+{
+    character: "JILL VALENTINE",
+    question: "What was Jill's occupation before joining S.T.A.R.S.?",
+    options: ["FBI analyst", "Army soldier", "Police detective", "Medical researcher"],
+    answer: 1,
+    explanation: "Jill served in the United States Army before joining S.T.A.R.S."
+},
+{
+    character: "JILL VALENTINE",
+    question: "Which S.T.A.R.S. team was Jill assigned to?",
+    options: ["Alpha Team", "Bravo Team", "Delta Team", "Echo Team"],
+    answer: 0,
+    explanation: "Jill was assigned to Alpha Team alongside Chris Redfield, Barry Burton and other members."
+},
+{
+    character: "JILL VALENTINE",
+    question: "Who was Jill's partner during the original mansion incident?",
+    options: ["Leon Kennedy", "Chris Redfield", "Carlos Oliveira", "Barry Burton"],
+    answer: 1,
+    explanation: "Chris Redfield was Jill's fellow Alpha Team member during the mansion incident."
+},
+{
+    character: "JILL VALENTINE",
+    question: "In Resident Evil 3, which organization does Carlos Oliveira belong to?",
+    options: ["S.T.A.R.S.", "Umbrella", "U.B.C.S.", "BSAA"],
+    answer: 2,
+    explanation: "Carlos is a member of Umbrella's Biohazard Countermeasure Service, the U.B.C.S."
+},
+{
+    character: "JILL VALENTINE",
+    question: "What nickname is commonly associated with Jill in Resident Evil 3?",
+    options: ["The Queen", "The Master of Unlocking", "The Survivor", "The Commander"],
+    answer: 1,
+    explanation: "Barry famously calls Jill the Master of Unlocking in Resident Evil."
+},
+{
+    character: "JILL VALENTINE",
+    question: "Which bioweapon relentlessly pursues Jill in Resident Evil 3?",
+    options: ["Mr. X", "Nemesis", "William Birkin", "Ustanak"],
+    answer: 1,
+    explanation: "Nemesis is the Tyrant-like bioweapon sent to eliminate the remaining S.T.A.R.S. members."
+},
+{
+    character: "JILL VALENTINE",
+    question: "Which organization does Jill help establish after the Raccoon City incident?",
+    options: ["BSAA", "FBI", "DSO", "TerraSave"],
+    answer: 0,
+    explanation: "Jill becomes one of the founding members of the Bioterrorism Security Assessment Alliance."
+},
+{
+    character: "JILL VALENTINE",
+    question: "In Resident Evil 5, who is Jill's longtime partner and friend?",
+    options: ["Leon S. Kennedy", "Barry Burton", "Chris Redfield", "Carlos Oliveira"],
+    answer: 2,
+    explanation: "Chris and Jill have worked together since their S.T.A.R.S. days."
+},
+{
+    character: "JILL VALENTINE",
+    question: "Which game features Jill as a playable character aboard the Queen Zenobia?",
+    options: ["Resident Evil 6", "Resident Evil Revelations", "Resident Evil 4", "Resident Evil Outbreak"],
+    answer: 1,
+    explanation: "Resident Evil Revelations follows Jill and Chris during an investigation involving the Queen Zenobia."
+},
+
+/* ADA WONG */
+
+{
+    character: "ADA WONG",
+    question: "What is Ada Wong's usual profession?",
+    options: ["FBI agent", "Spy", "Police officer", "Scientist"],
+    answer: 1,
+    explanation: "Ada is an independent spy who frequently works for different employers."
+},
+{
+    character: "ADA WONG",
+    question: "In which game does Ada first appear?",
+    options: ["Resident Evil 1", "Resident Evil 2", "Resident Evil 3", "Resident Evil 4"],
+    answer: 1,
+    explanation: "Ada Wong made her debut in the original Resident Evil 2."
+},
+{
+    character: "ADA WONG",
+    question: "What name does Ada use when she first meets Leon in Resident Evil 2?",
+    options: ["An FBI agent", "An Umbrella scientist", "A journalist", "A police officer"],
+    answer: 0,
+    explanation: "Ada initially claims to be an FBI agent while searching for her boyfriend."
+},
+{
+    character: "ADA WONG",
+    question: "Who does Ada search for during the events of Resident Evil 2?",
+    options: ["Chris Redfield", "John", "Albert Wesker", "William Birkin"],
+    answer: 1,
+    explanation: "Ada says she is looking for her boyfriend John, who worked for Umbrella."
+},
+{
+    character: "ADA WONG",
+    question: "Which character is most closely associated with Ada throughout the series?",
+    options: ["Barry Burton", "Leon S. Kennedy", "Carlos Oliveira", "Ethan Winters"],
+    answer: 1,
+    explanation: "Ada and Leon repeatedly cross paths across several Resident Evil games."
+},
+{
+    character: "ADA WONG",
+    question: "What is the name of Ada's campaign in Resident Evil 4?",
+    options: ["Separate Ways", "Lost in Nightmares", "Desperate Escape", "Assignment Alpha"],
+    answer: 0,
+    explanation: "Separate Ways follows Ada's side of the Resident Evil 4 story."
+},
+{
+    character: "ADA WONG",
+    question: "Who does Ada work with during Resident Evil 4?",
+    options: ["Chris Redfield", "Albert Wesker", "Jack Krauser", "Barry Burton"],
+    answer: 1,
+    explanation: "Ada works under Wesker's orders during the events of Resident Evil 4, although her own goals remain important."
+},
+{
+    character: "ADA WONG",
+    question: "Which weapon is strongly associated with Ada in Resident Evil 2?",
+    options: ["Bowgun", "Rocket launcher", "Shotgun", "Flamethrower"],
+    answer: 0,
+    explanation: "Ada uses a bowgun during her playable sections in the original Resident Evil 2."
+},
+{
+    character: "ADA WONG",
+    question: "In Resident Evil 6, which character shares a campaign connection with Ada?",
+    options: ["Jake Muller", "Helena Harper", "Sherry Birkin", "Piers Nivans"],
+    answer: 2,
+    explanation: "Sherry's campaign intersects with Ada's story during Resident Evil 6."
+},
+{
+    character: "ADA WONG",
+    question: "What is Ada's relationship with Umbrella?",
+    options: ["She founded it", "She is its CEO", "She works independently and has taken jobs involving it", "She is a permanent Umbrella employee"],
+    answer: 2,
+    explanation: "Ada is an independent operative rather than a permanent Umbrella employee."
+},
+
+/* CLAIRE REDFIELD */
+
+{
+    character: "CLAIRE REDFIELD",
+    question: "Who is Claire Redfield's older brother?",
+    options: ["Leon Kennedy", "Chris Redfield", "Barry Burton", "Carlos Oliveira"],
+    answer: 1,
+    explanation: "Chris Redfield is Claire's older brother and a central character in the series."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "In which game does Claire first appear?",
+    options: ["Resident Evil 1", "Resident Evil 2", "Resident Evil 3", "Resident Evil Code: Veronica"],
+    answer: 1,
+    explanation: "Claire made her debut in the original Resident Evil 2."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Why does Claire travel to Raccoon City?",
+    options: ["To investigate Umbrella", "To find her brother Chris", "To join the police", "To meet Leon"],
+    answer: 1,
+    explanation: "Claire travels to Raccoon City searching for her brother Chris."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Who is Claire's young companion in Resident Evil 2?",
+    options: ["Ashley Graham", "Sherry Birkin", "Moira Burton", "Natalia Korda"],
+    answer: 1,
+    explanation: "Claire protects Sherry Birkin during the Raccoon City outbreak."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Which organization does Claire work with in Resident Evil Revelations 2?",
+    options: ["TerraSave", "S.T.A.R.S.", "U.B.C.S.", "DSO"],
+    answer: 0,
+    explanation: "Claire is a member of TerraSave, an organization focused on helping victims of bioterrorism."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Who is Claire's partner in Resident Evil Revelations 2?",
+    options: ["Jill Valentine", "Moira Burton", "Ada Wong", "Rebecca Chambers"],
+    answer: 1,
+    explanation: "Moira Burton accompanies Claire during the events of Revelations 2."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Who is Moira Burton's father?",
+    options: ["Chris Redfield", "Barry Burton", "Albert Wesker", "William Birkin"],
+    answer: 1,
+    explanation: "Moira is Barry Burton's daughter."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Which location is central to the events of Code: Veronica?",
+    options: ["Rockfort Island", "Raccoon City Police Station", "Baker Estate", "The Queen Zenobia"],
+    answer: 0,
+    explanation: "Claire is captured and taken to Rockfort Island, where much of Code: Veronica takes place."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "Which character does Claire encounter again during Code: Veronica?",
+    options: ["Steve Burnside", "Ethan Winters", "Piers Nivans", "Luis Serra"],
+    answer: 0,
+    explanation: "Steve Burnside is another prisoner Claire meets on Rockfort Island."
+},
+{
+    character: "CLAIRE REDFIELD",
+    question: "What is Claire's main motivation in Resident Evil 2?",
+    options: ["Finding a vaccine", "Finding Chris", "Capturing Ada", "Destroying the BSAA"],
+    answer: 1,
+    explanation: "Claire's journey begins with her search for Chris, her missing brother."
+},
+
+/* GRACE ASHCROFT */
+
+{
+    character: "GRACE ASHCROFT",
+    question: "What is Grace Ashcroft's profession?",
+    options: ["BSAA soldier", "FBI intelligence analyst", "S.T.A.R.S. officer", "TerraSave volunteer"],
+    answer: 1,
+    explanation: "Grace works as an FBI intelligence analyst."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "Which Resident Evil game features Grace Ashcroft?",
+    options: ["Resident Evil 7", "Resident Evil Village", "Resident Evil Requiem", "Resident Evil 6"],
+    answer: 2,
+    explanation: "Grace Ashcroft is one of the central characters in Resident Evil Requiem."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "Who is Grace's mother?",
+    options: ["Claire Redfield", "Alyssa Ashcroft", "Jill Valentine", "Annette Birkin"],
+    answer: 1,
+    explanation: "Grace is the daughter of Alyssa Ashcroft, a journalist who appeared in Resident Evil Outbreak."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "Which earlier Resident Evil game features Alyssa Ashcroft?",
+    options: ["Resident Evil Outbreak", "Resident Evil 4", "Resident Evil 5", "Resident Evil Revelations"],
+    answer: 0,
+    explanation: "Alyssa Ashcroft is one of the playable survivors in Resident Evil Outbreak."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "Which government agency employs Grace?",
+    options: ["CIA", "FBI", "BSAA", "DSO"],
+    answer: 1,
+    explanation: "Grace works for the Federal Bureau of Investigation."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "What is Grace's relationship to Alyssa Ashcroft?",
+    options: ["Sister", "Daughter", "Colleague", "Cousin"],
+    answer: 1,
+    explanation: "Alyssa is Grace's mother."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "What was Grace's mother, Alyssa Ashcroft, known for?",
+    options: [
+        "Being a journalist and Raccoon City survivor",
+        "Working as a S.T.A.R.S. officer",
+        "Being a BSAA agent",
+        "Working as an Umbrella scientist"
+    ],
+    answer: 0,
+    explanation: "Alyssa Ashcroft was a journalist who survived the Raccoon City outbreak."
+}, 
+
+{
+    character: "GRACE ASHCROFT",
+    question: "Which earlier outbreak is part of Grace's family history?",
+    options: ["The Raccoon City outbreak", "The Dulvey incident", "The Terragrigia panic", "The Kijuju incident"],
+    answer: 0,
+    explanation: "Grace's mother Alyssa was a survivor of the Raccoon City outbreak."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "Which type of work best describes Grace's role?",
+    options: ["Field medic", "Intelligence analysis", "Military command", "Bioweapon engineering"],
+    answer: 1,
+    explanation: "Grace's role is FBI intelligence analysis, rather than military or medical service."
+},
+{
+    character: "GRACE ASHCROFT",
+    question: "Which Resident Evil title connects Grace's story to the legacy of Raccoon City?",
+    options: ["Resident Evil Requiem", "Resident Evil 5", "Resident Evil Village", "Resident Evil 4"],
+    answer: 0,
+    explanation: "Resident Evil Requiem brings Grace's story into the wider legacy of the Raccoon City incident."
+}
+
+];
+
+
+/* =========================================
+   QUIZ ENGINE
+========================================= */
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const feedbackElement = document.getElementById("feedback");
+const nextButton = document.getElementById("next-button");
+const questionNumber = document.getElementById("question-number");
+const questionCount = document.getElementById("question-count");
+const sectionName = document.getElementById("section-name");
+const progressFill = document.getElementById("progress-fill");
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    questionElement.textContent = q.question;
+    questionNumber.textContent =
+        "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
+
+    questionCount.textContent =
+        "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
+
+    sectionName.textContent = q.character;
+
+    progressFill.style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    answersElement.innerHTML = "";
+    feedbackElement.innerHTML = "";
+    feedbackElement.classList.remove("show");
+
+    nextButton.disabled = true;
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent =
+            String.fromCharCode(65 + index) + ". " + option;
+
+        button.addEventListener("click", () => selectAnswer(index));
+
+        answersElement.appendChild(button);
+
+    });
+
+    nextButton.textContent =
+        currentQuestion === questions.length - 1
+        ? "SEE RESULTS →"
+        : "NEXT QUESTION →";
+}
+
+
+function selectAnswer(selectedIndex) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+    const buttons = answersElement.querySelectorAll(".answer");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === q.answer) {
+            button.classList.add("correct");
+        }
+
+        if (index === selectedIndex && selectedIndex !== q.answer) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    if (selectedIndex === q.answer) {
+        score++;
+
+        feedbackElement.innerHTML =
+            "<strong>✓ CORRECT!</strong><br>" + q.explanation;
+    }
+
+    else {
+        feedbackElement.innerHTML =
+            "<strong>✕ INCORRECT.</strong><br>" + q.explanation;
+    }
+
+    feedbackElement.classList.add("show");
+
+    nextButton.disabled = false;
+}
+
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    }
+
+    else {
+        showResults();
+    }
+}
+
+
+function showResults() {
+
+    document.getElementById("quiz-box").style.display = "none";
+
+    document.querySelector(".quiz-top").style.display = "none";
+    document.querySelector(".progress-track").style.display = "none";
+
+    const results = document.getElementById("results");
+    results.classList.add("show");
+
+    document.getElementById("final-score").textContent =
+        score + " / " + questions.length;
+
+    const percentage = Math.round(score / questions.length * 100);
+
+    document.getElementById("score-percentage").textContent =
+        percentage + "% CORRECT";
+
+    let message;
+
+    if (percentage === 100) {
+        message = "PERFECT SCORE. A true BIOHAZARD: HEROINES expert.";
+    }
+
+    else if (percentage >= 80) {
+        message = "Excellent work. You know your heroines remarkably well.";
+    }
+
+    else if (percentage >= 60) {
+        message = "Not bad. There's still some Resident Evil history to revisit.";
+    }
+
+    else if (percentage >= 40) {
+        message = "A decent attempt. Time to revisit the archives.";
+    }
+
+    else {
+        message = "Looks like the outbreak got the better of you. Try again.";
+    }
+
+    document.getElementById("score-message").textContent = message;
+
+    progressFill.style.width = "100%";
+}
+
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("quiz-box").style.display = "block";
+
+    document.querySelector(".quiz-top").style.display = "flex";
+    document.querySelector(".progress-track").style.display = "block";
+
+    document.getElementById("results").classList.remove("show");
+
+    loadQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+nextButton.addEventListener("click", nextQuestion);
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

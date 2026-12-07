@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grace Ashcroft | BIOHAZARD: HEROINES</title>
+
+<style>
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #170c01;
+    color: #e4d9cc;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(16, 8, 1, 0.96),
+            rgba(8, 4, 0, 0.99)
+        ),
+        radial-gradient(
+            circle at center,
+            #49301b,
+            #170c01 70%
+        );
+
+    border-bottom: 1px solid #55391f;
+
+    box-shadow:
+        0 0 25px rgba(92, 61, 31, 0.25);
+}
+
+.header-title {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #e5d9cb;
+
+    text-shadow:
+        0 0 8px rgba(117, 79, 44, 0.55),
+        0 0 20px rgba(70, 45, 23, 0.45);
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 4px;
+    color: #94704b;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+    display: inline-block;
+    margin: 25px 0 0 3%;
+    padding: 12px 22px;
+    color: #d1c1b0;
+    text-decoration: none;
+    border: 1px solid #55391f;
+    background: rgba(20, 9, 1, 0.9);
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #382315;
+    color: #eee4d9;
+
+    box-shadow:
+        0 0 15px rgba(100, 67, 36, 0.3);
+}
+
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 10px 16px;
+    background: rgba(13, 6, 0, 0.96);
+    color: #d1c1b0;
+    border: 1px solid #55391f;
+    border-radius: 4px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: #382315;
+
+    box-shadow:
+        0 0 15px rgba(100, 67, 36, 0.3);
+}
+
+
+/* =========================================
+   MAIN PROFILE
+========================================= */
+
+.profile-wrapper {
+    width: min(1450px, 94%);
+    margin: 70px auto;
+}
+
+
+/* =========================================
+   IMAGE + RIGHT INFORMATION
+========================================= */
+
+.profile-main {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    gap: 35px;
+    align-items: start;
+}
+
+
+/* =========================================
+   GRACE IMAGE
+========================================= */
+
+.profile-image {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 700px;
+    padding: 0;
+}
+
+.profile-image img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 850px;
+    object-fit: contain;
+    border: 1px solid #55391f;
+
+    box-shadow:
+        0 0 18px rgba(90, 59, 31, 0.3),
+        0 0 45px rgba(45, 25, 8, 0.22);
+}
+
+
+/* =========================================
+   RIGHT INFORMATION
+========================================= */
+
+.profile-info {
+    padding: 8px 20px 0 15px;
+}
+
+.section {
+    margin-bottom: 34px;
+}
+
+.section h2 {
+    margin: 0 0 13px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #9d7952;
+    border-bottom: 1px solid #49301b;
+    padding-bottom: 8px;
+
+    text-shadow:
+        0 0 7px rgba(108, 73, 39, 0.3);
+}
+
+.section p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #cbbdaf;
+}
+
+.section ul {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.section li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #cbbdaf;
+}
+
+.section strong {
+    color: #e0d4c7;
+}
+
+.occupation {
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+}
+
+
+/* =========================================
+   SCROLL / REVEAL ANIMATIONS
+========================================= */
+
+.profile-image,
+.section,
+.lower-section {
+    opacity: 0;
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.profile-image {
+    transform: translateX(-60px);
+}
+
+.section {
+    transform: translateX(60px);
+}
+
+.lower-section {
+    transform: translateY(55px);
+}
+
+.profile-image.revealed,
+.section.revealed,
+.lower-section.revealed {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+
+/* STAGGER RIGHT-SIDE SECTIONS */
+
+.profile-info .section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.profile-info .section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.profile-info .section:nth-child(3) {
+    transition-delay: 0.25s;
+}
+
+.profile-info .section:nth-child(4) {
+    transition-delay: 0.35s;
+}
+
+
+/* STAGGER LOWER SECTIONS */
+
+.lower-section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.lower-section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-image,
+    .section,
+    .lower-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   LOWER CONTENT
+========================================= */
+
+.lower-content {
+    margin-top: 65px;
+}
+
+.lower-section {
+    margin-bottom: 55px;
+}
+
+.lower-section h2 {
+    margin: 0 0 18px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: #9d7952;
+    border-bottom: 1px solid #49301b;
+    padding-bottom: 10px;
+
+    text-shadow:
+        0 0 8px rgba(108, 73, 39, 0.3);
+}
+
+.lower-section h3 {
+    margin: 25px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+    color: #b59a7c;
+}
+
+
+/* =========================================
+   TABLES
+========================================= */
+
+.appearances-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(14, 7, 1, 0.92);
+}
+
+.appearances-table th,
+.appearances-table td {
+    padding: 14px 16px;
+    border: 1px solid #422b19;
+    text-align: left;
+    font-size: 16px;
+}
+
+.appearances-table th {
+    color: #9d7952;
+    background: rgba(70, 46, 25, 0.2);
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.appearances-table td {
+    color: #cbbdaf;
+}
+
+.appearances-table tr:hover {
+    background: rgba(75, 49, 27, 0.14);
+}
+
+
+/* =========================================
+   GOOGLE LINKS
+========================================= */
+
+.game-link {
+    color: #cbbdaf;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.game-link:hover {
+    color: #a9845b;
+
+    text-shadow:
+        0 0 7px rgba(120, 82, 45, 0.5);
+}
+
+
+/* =========================================
+   VOICE ACTOR / FACE MODEL LINKS
+========================================= */
+
+.contributor-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbbdaf;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.contributor-link:hover {
+    color: #a9845b;
+
+    text-shadow:
+        0 0 7px rgba(120, 82, 45, 0.5);
+}
+
+.contributor-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #795a3d;
+
+    box-shadow:
+        0 0 7px rgba(117, 79, 44, 0.35);
+
+    flex-shrink: 0;
+    transition: 0.25s;
+}
+
+.contributor-link:hover .contributor-icon {
+    border-color: #b18a60;
+
+    box-shadow:
+        0 0 10px rgba(177, 138, 96, 0.55);
+}
+
+
+/* =========================================
+   FUN FACTS
+========================================= */
+
+.fun-facts {
+    padding-left: 25px;
+}
+
+.fun-facts li {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #cbbdaf;
+}
+
+
+/* =========================================
+   VILLAIN TIMELINE
+========================================= */
+
+.timeline-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 35px 10px 25px;
+    scrollbar-color: #795a3d #170c01;
+    scrollbar-width: thin;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 700px;
+    padding: 0 35px;
+}
+
+
+/* HORIZONTAL LINE */
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 35px;
+    right: 35px;
+    height: 2px;
+    background: #795a3d;
+
+    box-shadow:
+        0 0 9px rgba(117, 79, 44, 0.45);
+}
+
+
+/* YEAR MARKER */
+
+.timeline-year {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+.timeline-dot {
+    width: 13px;
+    height: 13px;
+    margin-top: 11px;
+    border-radius: 50%;
+    background: #b18a60;
+    border: 2px solid #170c01;
+
+    box-shadow:
+        0 0 0 2px #795a3d,
+        0 0 12px rgba(177, 138, 96, 0.7);
+}
+
+.timeline-year-label {
+    margin-top: 17px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 3px;
+    color: #e0c7a8;
+
+    text-shadow:
+        0 0 8px rgba(177, 138, 96, 0.4);
+}
+
+
+/* VILLAIN CARDS */
+
+.timeline-villains {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    margin-top: 25px;
+}
+
+.villain-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.villain-card img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border: 1px solid #795a3d;
+
+    box-shadow:
+        0 0 8px rgba(117, 79, 44, 0.35);
+}
+
+.villain-card span {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #cbbdaf;
+    letter-spacing: 1px;
+}
+
+
+/* MISSION DESCRIPTION */
+
+.timeline-mission {
+    max-width: 750px;
+    margin: 28px auto 0;
+    padding: 16px 20px;
+    border-top: 1px solid #49301b;
+    background: rgba(14, 7, 1, 0.55);
+    color: #cbbdaf;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.timeline-mission strong {
+    color: #b59a7c;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MANNEQUIN IMAGE
+========================================= */
+
+.mannequin-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.mannequin-image img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #55391f;
+
+    box-shadow:
+        0 0 18px rgba(90, 59, 31, 0.3),
+        0 0 40px rgba(45, 25, 8, 0.22);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #62564b;
+    font-size: 13px;
+    border-top: 1px solid #302014;
+}
+
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #170c01;
+    transition: opacity 0.8s ease;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 55px);
+    letter-spacing: 6px;
+    color: #e5d9cb;
+
+    text-shadow:
+        0 0 10px rgba(117, 79, 44, 0.55),
+        0 0 25px rgba(70, 45, 23, 0.45);
+
+    animation: loadingPulse 1.5s infinite alternate;
+}
+
+.loading-line {
+    width: 230px;
+    height: 2px;
+    margin: 25px auto 0;
+    background: #795a3d;
+
+    box-shadow:
+        0 0 12px rgba(117, 79, 44, 0.5);
+
+    animation: loadingLine 1.4s infinite;
+}
+
+@keyframes loadingPulse {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes loadingLine {
+    0% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .profile-main {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        min-height: auto;
+        margin-bottom: 30px;
+    }
+
+    .profile-image img {
+        max-width: 95%;
+        max-height: 750px;
+    }
+
+    .profile-info {
+        padding: 0;
+    }
+
+    .header-title {
+        letter-spacing: 4px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .profile-wrapper {
+        width: 92%;
+        margin-top: 40px;
+    }
+
+    .profile-image img {
+        max-width: 100%;
+        max-height: 650px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .section p,
+    .section li,
+    .fun-facts li,
+    .appearances-table th,
+    .appearances-table td {
+        font-size: 14px;
+    }
+
+    .music-button {
+        top: 10px;
+        right: 10px;
+    }
+
+    .lower-section h2 {
+        font-size: 25px;
+    }
+
+    .timeline-wrapper {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .contributor-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+   LOADING SCREEN
+========================================= -->
+
+<div id="loading-screen">
+
+    <div class="loading-content">
+
+        <div class="loading-title">
+            BIOHAZARD: HEROINES
+        </div>
+
+        <div class="loading-line"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+   MUSIC
+========================================= -->
+
+<audio id="backgroundMusic" loop>
+
+    <source src="music.mp3" type="audio/mpeg">
+
+</audio>
+
+<button class="music-button" onclick="toggleMusic()">
+    ♪ MUSIC
+</button>
+
+
+<!-- =========================================
+   BACK TO CHARACTERS
+========================================= -->
+
+<a href="characters.html" class="back-button">
+    ← BACK TO CHARACTERS
+</a>
+
+
+<!-- =========================================
+   HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-title">
+
+        <span id="typewriter"></span>
+
+        <span class="cursor">|</span>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+   PROFILE
+========================================= -->
+
+<main class="profile-wrapper">
+
+
+    <!-- =====================================
+         IMAGE + RIGHT SIDE INFO
+    ====================================== -->
+
+    <div class="profile-main">
+
+
+        <!-- LEFT: GRACE IMAGE -->
+
+        <div class="profile-image">
+
+            <img
+                src="images/Grace Ashcroft Resident Evil Requiem.jpg"
+                alt="Grace Ashcroft"
+            >
+
+        </div>
+
+
+        <!-- RIGHT: BIO / FEATS / SKILLS / OCCUPATION -->
+
+        <div class="profile-info">
+
+
+            <!-- BIO -->
+
+            <section class="section">
+
+                <h2>BIO</h2>
+
+                <p>
+
+                    Grace Ashcroft is an FBI technical analyst who
+                    becomes involved in the investigation surrounding
+                    a series of mysterious deaths in Raccoon City.
+                    As the daughter of journalist Alyssa Ashcroft,
+                    Grace has a personal connection to the city's
+                    dark history. Despite lacking the combat experience
+                    of many Resident Evil protagonists, Grace is
+                    intelligent, determined, and capable of surviving
+                    the horrors she encounters.
+
+                </p>
+
+            </section>
+
+
+            <!-- FEATS -->
+
+            <section class="section">
+
+                <h2>FEATS</h2>
+
+                <ul>
+
+                    <li>
+                        Investigated the mysterious deaths connected
+                        to the <strong>Raccoon City incident</strong>
+                    </li>
+
+                    <li>
+                        Became involved in an investigation tied to
+                        the city's <strong>horrific history</strong>
+                    </li>
+
+                    <li>
+                        Continued her investigation despite the danger
+                        surrounding her
+                    </li>
+
+                    <li>
+                        Used her analytical abilities and determination
+                        to uncover the truth
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <!-- SKILLS -->
+
+            <section class="section">
+
+                <h2>SKILLS</h2>
+
+                <ul>
+
+                    <li>
+                        <strong>FBI Technical Analyst</strong>
+                    </li>
+
+                    <li>
+                        <strong>Investigation &amp; Evidence Analysis</strong>
+                    </li>
+
+                    <li>
+                        <strong>Strong Survival Instincts</strong>
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <!-- OCCUPATION -->
+
+            <section class="section">
+
+                <h2>OCCUPATION</h2>
+
+                <p class="occupation">
+
+                    <strong>FBI Technical Analyst</strong>
+
+                </p>
+
+            </section>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         LOWER CONTENT
+    ====================================== -->
+
+    <div class="lower-content">
+
+
+        <!-- =================================
+             APPEARANCES
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>APPEARANCES</h2>
+
+
+            <!-- GAMES -->
+
+            <h3>GAMES</h3>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Year</th>
+                    <th>Title</th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>2026</strong>
+                    </td>
+
+                    <td>
+
+                        <a
+                            class="game-link"
+                            href="https://www.google.com/search?q=Resident+Evil+Requiem"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <em>Resident Evil Requiem</em>
+
+                            — <strong>First Appearance</strong>
+
+                        </a>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================
+             FUN FACTS
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>FUN FACTS</h2>
+
+            <ul class="fun-facts">
+
+                <li>
+
+                    She is the daughter of
+                    <strong>Alyssa Ashcroft</strong>,
+                    the investigative journalist and Raccoon City
+                    outbreak survivor from
+                    <em>Resident Evil Outbreak</em>.
+
+                </li>
+
+
+                <li>
+
+                    <strong>
+                        Grace is said to be canonically a Redditor
+                    </strong>,
+                    reading a Reddit thread about the horrific incident
+                    involving the Baker family.
+
+                </li>
+
+
+                <li>
+
+                    <strong>
+                        Grace was adopted by one of Umbrella's founders,
+                        Oswell E. Spencer.
+                    </strong>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- =================================
+             VOICE ACTORS
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>VOICE ACTORS</h2>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Character</th>
+                    <th>English Voice Actor</th>
+                </tr>
+
+                <tr>
+                    <td>Grace Ashcroft</td>
+
+                    <td>
+
+                        <a
+                            class="contributor-link"
+                            href="https://www.google.com/search?q=Angela+Sant%27Albano"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <img
+                                class="contributor-icon"
+                                src="images/ange.jpg"
+                                alt="Angela Sant'Albano"
+                            >
+
+                            <span>Angela Sant'Albano</span>
+
+                        </a>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================
+             FACE MODELS
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>FACE MODELS</h2>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Character</th>
+                    <th>Face Model</th>
+                </tr>
+
+                <tr>
+                    <td>Grace Ashcroft</td>
+
+                    <td>
+
+                        <a
+                            class="contributor-link"
+                            href="https://www.google.com/search?q=Julia+Pratt"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <img
+                                class="contributor-icon"
+                                src="images/kak.jpg"
+                                alt="Julia Pratt"
+                            >
+
+                            <span>Julia Pratt</span>
+
+                        </a>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================
+             HISTORY
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>VILLAIN TIMELINE</h2>
+
+            <div class="timeline-wrapper">
+
+                <div class="timeline">
+
+                    <!-- 2026 -->
+
+                    <div class="timeline-year">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-year-label">
+                            2026
+                        </div>
+
+
+                        <div class="timeline-villains">
+
+
+                            <!-- CHUNK -->
+
+                            <div class="villain-card">
+
+                                <img
+                                    src="images/chunk.jpg"
+                                    alt="Chunk"
+                                >
+
+                                <span>CHUNK</span>
+
+                            </div>
+
+
+                            <!-- THE GIRL -->
+
+                            <div class="villain-card">
+
+                                <img
+                                    src="images/girl.jpg"
+                                    alt="The Girl"
+                                >
+
+                                <span>THE GIRL</span>
+
+                            </div>
+
+
+                            <!-- ZENO -->
+
+                            <div class="villain-card">
+
+                                <img
+                                    src="images/zeno.jpg"
+                                    alt="Zeno"
+                                >
+
+                                <span>ZENO</span>
+
+                            </div>
+
+
+                            <!-- VICTOR GIDEON -->
+
+                            <div class="villain-card">
+
+                                <img
+                                    src="images/gid.jpg"
+                                    alt="Victor Gideon"
+                                >
+
+                                <span>VICTOR GIDEON</span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- MISSION DESCRIPTION -->
+
+                        <div class="timeline-mission">
+
+                            <strong>Mission:</strong>
+
+                            Investigate the mysterious deaths connected
+                            to Raccoon City, uncover the truth behind the
+                            incidents at Rhodes Hill, and survive the
+                            biological threats while discovering the
+                            secrets surrounding her past.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             MANNEQUIN OUTFIT COLLECTION
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>MANNEQUIN OUTFIT COLLECTION</h2>
+
+            <div class="mannequin-image">
+
+                <img
+                    src="images/grace mannequins.png"
+                    alt="Grace Ashcroft mannequin outfit collection"
+                >
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+   FOOTER
+========================================= -->
+
+<footer>
+
+    BIOHAZARD: HEROINES
+    &nbsp;|&nbsp;
+    FAN-MADE PROJECT
+
+</footer>
+
+
+<script>
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const loadingScreen =
+            document.getElementById("loading-screen");
+
+        loadingScreen.style.opacity = "0";
+
+        setTimeout(function() {
+
+            loadingScreen.style.display = "none";
+
+        }, 800);
+
+    }, 1200);
+
+});
+
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+const text = "GRACE ASHCROFT";
+
+const typewriter =
+    document.getElementById("typewriter");
+
+let index = 0;
+
+let deleting = false;
+
+function typeEffect() {
+
+    if (!deleting) {
+
+        typewriter.textContent =
+            text.substring(0, index + 1);
+
+        index++;
+
+        if (index === text.length) {
+
+            setTimeout(function() {
+
+                deleting = true;
+
+                typeEffect();
+
+            }, 1800);
+
+            return;
+
+        }
+
+        setTimeout(typeEffect, 180);
+
+    }
+
+    else {
+
+        typewriter.textContent =
+            text.substring(0, index - 1);
+
+        index--;
+
+        if (index === 0) {
+
+            deleting = false;
+
+            setTimeout(typeEffect, 500);
+
+            return;
+
+        }
+
+        setTimeout(typeEffect, 100);
+
+    }
+
+}
+
+typeEffect();
+
+
+/* =========================================
+   MUSIC
+========================================= */
+
+const music =
+    document.getElementById("backgroundMusic");
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+
+        music.pause();
+
+        musicPlaying = false;
+
+    }
+
+    else {
+
+        music.play().catch(function() {});
+
+        musicPlaying = true;
+
+    }
+
+}
+
+
+/* =========================================
+   SCROLL / REVEAL ANIMATIONS
+========================================= */
+
+const revealElements = document.querySelectorAll(
+    ".profile-image, .section, .lower-section"
+);
+
+const revealObserver = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("revealed");
+
+            } else {
+
+                entry.target.classList.remove("revealed");
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach(function(element) {
+
+    revealObserver.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>

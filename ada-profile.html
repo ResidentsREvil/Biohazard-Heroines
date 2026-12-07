@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ada Wong | BIOHAZARD: HEROINES</title>
+
+<style>
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #040001;
+    color: #eeeeee;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(20,0,3,0.88), rgba(4,0,1,0.96)),
+        radial-gradient(circle at center, #3d0009, #040001 70%);
+
+    border-bottom: 1px solid #5b000d;
+    box-shadow: 0 0 25px rgba(110, 0, 20, 0.35);
+}
+
+.header-title {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #ffffff;
+    text-shadow:
+        0 0 8px #ff1738,
+        0 0 20px rgba(180, 0, 30, 0.7);
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 4px;
+    color: #ff1738;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+
+    padding: 10px 16px;
+
+    background: rgba(20, 0, 3, 0.9);
+    color: #ffffff;
+
+    border: 1px solid #8f0017;
+    border-radius: 4px;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: #72000f;
+    box-shadow: 0 0 15px rgba(255, 0, 40, 0.45);
+}
+
+/* =========================================
+   LEFT NAVIGATION
+========================================= */
+
+.left-navigation {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.left-navigation a {
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    background: rgba(20, 0, 3, 0.9);
+    color: #ffffff;
+
+    border: 1px solid #8f0017;
+    border-radius: 4px;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.left-navigation a:hover {
+    background: #72000f;
+    box-shadow: 0 0 15px rgba(255, 0, 40, 0.45);
+}
+
+/* =========================================
+   MAIN PROFILE
+========================================= */
+
+.profile-wrapper {
+    width: min(1450px, 94%);
+    margin: 70px auto;
+}
+
+.profile-main {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    gap: 35px;
+    align-items: start;
+}
+
+/* =========================================
+   ADA IMAGE
+========================================= */
+
+.profile-image {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 100%;
+    min-height: 700px;
+    padding: 0;
+}
+
+.profile-image img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 850px;
+
+    object-fit: contain;
+
+    border: 1px solid #58000c;
+
+    box-shadow:
+        0 0 18px rgba(110, 0, 20, 0.35),
+        0 0 45px rgba(70, 0, 10, 0.2);
+}
+
+/* =========================================
+   RIGHT INFORMATION
+========================================= */
+
+.profile-info {
+    padding: 8px 20px 0 15px;
+}
+
+.section {
+    margin-bottom: 34px;
+}
+
+.section h2 {
+    margin: 0 0 13px;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+
+    color: #ff2445;
+
+    border-bottom: 1px solid #51000b;
+    padding-bottom: 8px;
+
+    text-shadow: 0 0 8px rgba(255, 0, 35, 0.4);
+}
+
+.section p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #dddddd;
+}
+
+.section ul {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.section li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #dddddd;
+}
+
+.section strong {
+    color: #ffffff;
+}
+
+.occupation {
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+}
+
+/* =========================================
+   LOWER SECTIONS
+========================================= */
+
+.lower-content {
+    margin-top: 65px;
+}
+
+.lower-section {
+    margin-bottom: 55px;
+}
+
+.lower-section h2 {
+    margin: 0 0 18px;
+
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+
+    color: #ff2445;
+
+    border-bottom: 1px solid #61000e;
+    padding-bottom: 10px;
+
+    text-shadow: 0 0 9px rgba(255, 0, 35, 0.4);
+}
+
+.lower-section h3 {
+    margin: 25px 0 12px;
+
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+
+    color: #ffffff;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.appearances-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(15, 0, 3, 0.8);
+}
+
+.appearances-table th,
+.appearances-table td {
+    padding: 14px 16px;
+    border: 1px solid #3e0008;
+    text-align: left;
+    font-size: 16px;
+}
+
+.appearances-table th {
+    color: #ff2445;
+    background: rgba(75, 0, 12, 0.25);
+
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.appearances-table td {
+    color: #dddddd;
+}
+
+.appearances-table tr:hover {
+    background: rgba(100, 0, 15, 0.18);
+}
+
+/* =========================================
+   GAME LINKS
+========================================= */
+
+.game-link {
+    color: #eeeeee;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.game-link:hover {
+    color: #ff2445;
+
+    text-shadow:
+        0 0 7px rgba(255, 0, 35, 0.7);
+}
+
+/* =========================================
+   FUN FACTS
+========================================= */
+
+.fun-facts {
+    padding-left: 25px;
+}
+
+.fun-facts li {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dddddd;
+}
+
+/* =========================================
+   VOICE ACTOR / FACE MODEL TABLES
+========================================= */
+
+.cast-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(15, 0, 3, 0.8);
+}
+
+.cast-table th,
+.cast-table td {
+    padding: 14px 16px;
+    border: 1px solid #3e0008;
+    text-align: left;
+    font-size: 16px;
+}
+
+.cast-table th {
+    color: #ff2445;
+    background: rgba(75, 0, 12, 0.25);
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.cast-table td {
+    color: #dddddd;
+}
+
+.cast-table tr:hover {
+    background: rgba(100, 0, 15, 0.18);
+}
+
+/* =========================================
+   CONTRIBUTOR ICONS AND LINKS
+========================================= */
+
+.contributor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contributor img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #790016;
+    border-radius: 50%;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.contributor a {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contributor a:hover {
+    color: #ff526c;
+    text-decoration: underline;
+}
+
+/* =========================================
+   HORIZONTAL VILLAIN TIMELINE
+========================================= */
+
+.timeline-description {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: -5px 0 28px;
+}
+
+.timeline-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20px 0 25px;
+    scrollbar-color: #790016 #100003;
+    scrollbar-width: thin;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0;
+
+    width: max-content;
+    min-width: 100%;
+
+    padding: 0 25px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+
+    top: 13px;
+    left: 25px;
+    right: 25px;
+
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        #59000c,
+        #ff2445,
+        #59000c
+    );
+
+    box-shadow: 0 0 9px rgba(255, 0, 35, 0.5);
+}
+
+.timeline-item {
+    position: relative;
+    flex: 0 0 235px;
+    width: 235px;
+
+    padding: 0 13px;
+    text-align: center;
+}
+
+.timeline-dot {
+    position: relative;
+    z-index: 2;
+
+    width: 15px;
+    height: 15px;
+
+    margin: 6px auto 17px;
+
+    border-radius: 50%;
+    background: #ff2445;
+    border: 3px solid #1a0005;
+
+    box-shadow:
+        0 0 0 2px #ff2445,
+        0 0 12px rgba(255, 0, 35, 0.7);
+}
+
+.timeline-year {
+    color: #ff526c;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.timeline-title {
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    min-height: 36px;
+}
+
+.villain-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 10px;
+    margin-bottom: 15px;
+}
+
+.villain {
+    width: 85px;
+    text-align: center;
+}
+
+.villain img {
+    display: block;
+
+    width: 52px;
+    height: 52px;
+
+    margin: 0 auto 6px;
+
+    object-fit: cover;
+
+    border: 1px solid #790016;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(255, 0, 35, 0.25);
+}
+
+.villain-name {
+    display: block;
+    color: #eeeeee;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.timeline-mission {
+    color: #aaaaaa;
+    font-size: 12px;
+    line-height: 1.6;
+
+    border-top: 1px solid #45000a;
+    padding-top: 12px;
+}
+
+.timeline-mission strong {
+    display: block;
+    color: #ff526c;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   MANNEQUIN IMAGE
+========================================= */
+
+.mannequin-section {
+    text-align: center;
+}
+
+.mannequin-image {
+    display: block;
+
+    width: 100%;
+    max-width: 1100px;
+
+    height: auto;
+
+    margin: 25px auto 0;
+
+    border: 1px solid #58000c;
+
+    box-shadow:
+        0 0 18px rgba(110, 0, 20, 0.35),
+        0 0 45px rgba(70, 0, 10, 0.2);
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+    display: inline-block;
+
+    margin-top: 10px;
+    margin-bottom: 50px;
+
+    padding: 12px 22px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    border: 1px solid #710012;
+    background: rgba(45, 0, 7, 0.65);
+
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #710012;
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 35, 0.35);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+    border-top: 1px solid #300006;
+}
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #040001;
+    transition: opacity 0.8s ease;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 55px);
+    letter-spacing: 6px;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #ff1738,
+        0 0 25px rgba(255, 0, 35, 0.65);
+
+    animation: loadingPulse 1.5s infinite alternate;
+}
+
+.loading-line {
+    width: 230px;
+    height: 2px;
+    margin: 25px auto 0;
+    background: #ff1738;
+
+    box-shadow:
+        0 0 12px #ff1738;
+
+    animation: loadingLine 1.4s infinite;
+}
+
+@keyframes loadingPulse {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes loadingLine {
+    0% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+}
+
+/* =========================================
+   SCROLL / REVEAL ANIMATIONS
+========================================= */
+
+.profile-image,
+.profile-info .section,
+.lower-section {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.profile-image {
+    transform: translateX(-60px);
+}
+
+.profile-info .section {
+    transform: translateX(60px);
+}
+
+.lower-section {
+    transform: translateY(55px);
+}
+
+.profile-image.revealed,
+.profile-info .section.revealed,
+.lower-section.revealed {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.profile-info .section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.profile-info .section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.profile-info .section:nth-child(3) {
+    transition-delay: 0.25s;
+}
+
+.profile-info .section:nth-child(4) {
+    transition-delay: 0.35s;
+}
+
+.lower-section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.lower-section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .profile-main {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        min-height: auto;
+        margin-bottom: 30px;
+    }
+
+    .profile-image img {
+        max-width: 95%;
+        max-height: 750px;
+    }
+
+    .profile-info {
+        padding: 0;
+    }
+
+    .header-title {
+        letter-spacing: 4px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .profile-wrapper {
+        width: 92%;
+        margin-top: 40px;
+    }
+
+    .profile-image img {
+        max-width: 100%;
+        max-height: 650px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .section p,
+    .section li,
+    .fun-facts li,
+    .appearances-table th,
+    .appearances-table td,
+    .cast-table th,
+    .cast-table td {
+        font-size: 14px;
+    }
+
+    .appearances-table,
+    .cast-table {
+        font-size: 14px;
+    }
+
+    .music-button {
+        top: 10px;
+        right: 10px;
+    }
+
+    .left-navigation {
+        top: 10px;
+        left: 10px;
+    }
+
+    .left-navigation a {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .timeline-item {
+        flex-basis: 220px;
+        width: 220px;
+    }
+
+    .contributor {
+        gap: 8px;
+    }
+
+    .contributor img {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-image,
+    .profile-info .section,
+    .lower-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     LOADING SCREEN
+========================================= -->
+
+<div id="loading-screen">
+
+    <div class="loading-content">
+
+        <div class="loading-title">
+            BIOHAZARD: HEROINES
+        </div>
+
+        <div class="loading-line"></div>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     LEFT NAVIGATION
+========================================= -->
+
+<nav class="left-navigation">
+
+    <a href="characters.html">
+        ← BACK TO CHARACTERS
+    </a>
+
+</nav>
+
+<!-- =========================================
+     MUSIC
+========================================= -->
+
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()">
+    ♪ MUSIC
+</button>
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-title">
+        <span id="typewriter"></span><span class="cursor">|</span>
+    </div>
+
+</header>
+
+<!-- =========================================
+     PROFILE
+========================================= -->
+
+<main class="profile-wrapper">
+
+    <div class="profile-main">
+
+        <!-- LEFT: ADA IMAGE -->
+
+        <div class="profile-image">
+
+            <img
+                src="images/Ada Wong (RE2).jpg"
+                alt="Ada Wong"
+            >
+
+        </div>
+
+        <!-- RIGHT: BIO / FEATS / SKILLS / OCCUPATION -->
+
+        <div class="profile-info">
+
+            <section class="section">
+
+                <h2>BIO</h2>
+
+                <p>
+                    An enigmatic spy with an unknown past, Ada Wong operates
+                    in the shadows, taking on dangerous missions for reasons
+                    known only to herself. Her loyalties are constantly
+                    questioned, yet she repeatedly finds herself involved in
+                    major bioterrorism incidents.
+                </p>
+
+            </section>
+
+            <section class="section">
+
+                <h2>FEATS</h2>
+
+                <ul>
+
+                    <li>
+                        Survived the <strong>Raccoon City outbreak</strong>
+                    </li>
+
+                    <li>
+                        Infiltrated <strong>Los Illuminados</strong> to obtain
+                        a dominant Plaga sample
+                    </li>
+
+                    <li>
+                        Assisted Leon during the
+                        <strong>Los Illuminados incident</strong>
+                    </li>
+
+                    <li>
+                        <strong>Betrayed Wesker</strong>
+                    </li>
+
+                    <li>
+                        Exposed the truth behind the
+                        <strong>Neo-Umbrella conspiracy</strong> in
+                        <em>Resident Evil 6</em>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <section class="section">
+
+                <h2>SKILLS</h2>
+
+                <ul>
+
+                    <li>
+                        <strong>Elite Spy &amp; Infiltration Specialist</strong>
+                    </li>
+
+                    <li>
+                        <strong>Highly Intelligent</strong>
+                    </li>
+
+                    <li>
+                        <strong>Expert in Deception &amp; Disguise</strong>
+                    </li>
+
+                    <li>
+                        <strong>Exceptional Agility</strong>
+                    </li>
+
+                    <li>
+                        <strong>Highly Skilled Combatant</strong>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <section class="section">
+
+                <h2>OCCUPATION</h2>
+
+                <p class="occupation">
+                    <strong>Spy / Mercenary</strong>
+                </p>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- =========================================
+         LOWER CONTENT
+    ========================================= -->
+
+    <div class="lower-content">
+
+        <!-- =====================================
+             APPEARANCES
+        ====================================== -->
+
+        <section class="lower-section">
+
+            <h2>APPEARANCES</h2>
+
+            <h3>GAMES</h3>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Year</th>
+                    <th>Title</th>
+                </tr>
+
+                <tr>
+                    <td><strong>1998</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+2+1998"
+                           target="_blank">
+                            <em>Resident Evil 2</em>
+                        </a>
+                        — <strong>First Appearance</strong>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2005</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+4+2005"
+                           target="_blank">
+                            <em>Resident Evil 4</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2007</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+The+Umbrella+Chronicles"
+                           target="_blank">
+                            <em>Resident Evil: The Umbrella Chronicles</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2009</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+The+Darkside+Chronicles"
+                           target="_blank">
+                            <em>Resident Evil: The Darkside Chronicles</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2012</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Operation+Raccoon+City"
+                           target="_blank">
+                            <em>Resident Evil: Operation Raccoon City</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2012</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+6"
+                           target="_blank">
+                            <em>Resident Evil 6</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2012</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Damnation"
+                           target="_blank">
+                            <em>Resident Evil: Damnation</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2019</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+2+Remake"
+                           target="_blank">
+                            <em>Resident Evil 2 (Remake)</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2022</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Re+Verse"
+                           target="_blank">
+                            <em>Resident Evil Re:Verse</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2023</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+4+Remake"
+                           target="_blank">
+                            <em>Resident Evil 4 (Remake)</em>
+                        </a>
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- =====================================
+             FUN FACTS
+        ====================================== -->
+
+        <section class="lower-section">
+
+            <h2>FUN FACTS</h2>
+
+            <ul class="fun-facts">
+
+                <li>
+                    Ada's famous pseudonym originated from the
+                    <strong>"John Ada" password file</strong> found in the
+                    original <em>Resident Evil</em>.
+                </li>
+
+                <li>
+                    In the early, scrapped version of
+                    <em>Resident Evil 2</em>, known as
+                    <em>Resident Evil 1.5</em>, Ada was named
+                    <strong>Linda</strong> and wore a white lab coat instead
+                    of her signature red dress.
+                </li>
+
+                <li>
+                    <strong>"Ada Wong" is only a working alias</strong>;
+                    her true birth name and early background remain completely
+                    secret.
+                </li>
+
+                <li>
+                    No matter the mission or how dangerous the operation is,
+                    Ada almost always incorporates a
+                    <strong>signature red item</strong> into her outfit.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- =====================================
+             VOICE ACTORS
+        ====================================== -->
+
+        <section class="lower-section">
+
+            <h2>VOICE ACTORS</h2>
+
+            <table class="cast-table">
+
+                <tr>
+                    <th>Voice Actor</th>
+                    <th>Appearance</th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/sal.jpg" alt="Sally Cahill portrait">
+                            <a href="https://www.google.com/search?q=Sally+Cahill"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Sally Cahill</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>Resident Evil 2</em> (1998),
+                        <em>Resident Evil 4</em> (2005),
+                        <em>The Darkside Chronicles</em> (2009)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/meg.jpg" alt="Megan Hollingshead portrait">
+                            <a href="https://www.google.com/search?q=Megan+Hollingshead"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Megan Hollingshead</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>The Umbrella Chronicles</em> (2007)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/court.jpg" alt="Courtenay Taylor portrait">
+                            <a href="https://www.google.com/search?q=Courtenay+Taylor"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Courtenay Taylor</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>Operation Raccoon City</em> (2012),
+                        <em>Resident Evil 6</em> (2012),
+                        <em>Damnation</em> (2012)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/jol.jpg" alt="Jolene Andersen portrait">
+                            <a href="https://www.google.com/search?q=Jolene+Andersen"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Jolene Andersen</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>Resident Evil 2</em> (2019 Remake)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/lily.jpg" alt="Lily Gao portrait">
+                            <a href="https://www.google.com/search?q=Lily+Gao"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Lily Gao</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>Resident Evil 4</em> (2023 Remake)
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- =====================================
+             FACE MODELS
+        ====================================== -->
+
+        <section class="lower-section">
+
+            <h2>FACE MODELS</h2>
+
+            <table class="cast-table">
+
+                <tr>
+                    <th>Face Model</th>
+                    <th>Appearance</th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/ty.jpg" alt="Ty Brenneman portrait">
+                            <a href="https://www.google.com/search?q=Ty+Brenneman"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Ty Brenneman</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>Resident Evil 6</em> (2012)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/ad.jpg" alt="Adriana portrait">
+                            <a href="https://www.google.com/search?q=Adriana+Resident+Evil+face+model"
+                               target="_blank" rel="noopener noreferrer">
+                                <strong>Adriana</strong>
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <em>Resident Evil 2</em> (2019 Remake),
+                        <em>Resident Evil 4</em> (2023 Remake)
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <!-- =====================================
+             ADA'S VILLAIN TIMELINE
+        ====================================== -->
+
+        <section class="lower-section">
+
+            <h2>VILLAIN TIMELINE</h2>
+
+            <p class="timeline-description">
+                Ada Wong's encounters, operations and missions throughout
+                the Resident Evil universe.
+            </p>
+
+            <div class="timeline-scroll">
+
+                <div class="timeline">
+
+                    <!-- 1998 -->
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-year">1998</div>
+
+                        <div class="timeline-title">
+                            RESIDENT EVIL 2
+                        </div>
+
+                        <div class="villain-list">
+
+                            <div class="villain">
+                                <img src="images/ann.jpg" alt="Annette Birkin">
+                                <span class="villain-name">Annette Birkin</span>
+                            </div>
+
+                            <div class="villain">
+                                <img src="images/x.jpg" alt="Mr. X">
+                                <span class="villain-name">Mr. X</span>
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-mission">
+                            <strong>MISSION</strong>
+                            Investigate the Raccoon City outbreak,
+                            obtain the G-virus sample and survive
+                            the destruction of the city.
+                        </div>
+
+                    </div>
+
+                    <!-- 1998 -->
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-year">1998</div>
+
+                        <div class="timeline-title">
+                            THE UMBRELLA CHRONICLES
+                        </div>
+
+                        <div class="villain-list">
+
+                            <div class="villain">
+                                <img src="images/R.jpg" alt="Tyrant R">
+                                <span class="villain-name">Tyrant R</span>
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-mission">
+                            <strong>MISSION</strong>
+                            Infiltrate the Umbrella facility,
+                            obtain classified information and
+                            secure the G-virus data.
+                        </div>
+
+                    </div>
+
+                    <!-- 2004 -->
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-year">2004</div>
+
+                        <div class="timeline-title">
+                            RESIDENT EVIL 4
+                        </div>
+
+                        <div class="villain-list">
+
+                            <div class="villain">
+                                <img src="images/saddler.jpg" alt="Osmund Saddler">
+                                <span class="villain-name">Osmund Saddler</span>
+                            </div>
+
+                            <div class="villain">
+                                <img src="images/pesanta.jpg" alt="Pesanta">
+                                <span class="villain-name">Pesanta</span>
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-mission">
+                            <strong>MISSION</strong>
+                            Infiltrate Los Illuminados,
+                            investigate Las Plagas and retrieve
+                            a dominant Plaga sample.
+                        </div>
+
+                    </div>
+
+                    <!-- 2011 -->
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-year">2011</div>
+
+                        <div class="timeline-title">
+                            RESIDENT EVIL: DAMNATION
+                        </div>
+
+                        <div class="villain-list">
+
+                            <div class="villain">
+                                <img src="images/svet.jpg" alt="Svetlana Belikova">
+                                <span class="villain-name">Svetlana Belikova</span>
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-mission">
+                            <strong>MISSION</strong>
+                            Infiltrate the Eastern Slav Republic
+                            disguised as a BSAA agent, investigate
+                            the Plaga outbreak and uncover the
+                            biological weapons operation.
+                        </div>
+
+                    </div>
+
+                    <!-- 2013 -->
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <div class="timeline-year">2013</div>
+
+                        <div class="timeline-title">
+                            RESIDENT EVIL 6
+                        </div>
+
+                        <div class="villain-list">
+
+                            <div class="villain">
+                                <img src="images/derek.jpg" alt="Derek Simmons">
+                                <span class="villain-name">Derek Simmons</span>
+                            </div>
+
+                            <div class="villain">
+                                <img src="images/carla.jpg" alt="Carla Radames">
+                                <span class="villain-name">Carla Radames</span>
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-mission">
+                            <strong>MISSION</strong>
+                            Investigate the global C-virus outbreak,
+                            uncover the truth behind Carla and
+                            expose Simmons' conspiracy.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             MANNEQUIN IMAGE
+        ====================================== -->
+
+        <section class="lower-section mannequin-section">
+
+            <h2>MANNEQUIN OUTFIT COLLECTION</h2>
+
+            <img
+                class="mannequin-image"
+                src="images/Costume Lineup on Mannequin Forms.png"
+                alt="Ada Wong mannequin outfit collection"
+            >
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    BIOHAZARD: HEROINES &nbsp;|&nbsp; FAN-MADE PROJECT
+
+</footer>
+
+<script>
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const loadingScreen =
+            document.getElementById("loading-screen");
+
+        loadingScreen.style.opacity = "0";
+
+        setTimeout(function() {
+            loadingScreen.style.display = "none";
+        }, 800);
+
+    }, 1200);
+
+});
+
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+const text = "ADA WONG";
+
+const typewriter =
+    document.getElementById("typewriter");
+
+let index = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    if (!deleting) {
+
+        typewriter.textContent =
+            text.substring(0, index + 1);
+
+        index++;
+
+        if (index === text.length) {
+
+            setTimeout(function() {
+
+                deleting = true;
+                typeEffect();
+
+            }, 1800);
+
+            return;
+        }
+
+        setTimeout(typeEffect, 180);
+
+    } else {
+
+        typewriter.textContent =
+            text.substring(0, index - 1);
+
+        index--;
+
+        if (index === 0) {
+
+            deleting = false;
+
+            setTimeout(typeEffect, 500);
+
+            return;
+        }
+
+        setTimeout(typeEffect, 100);
+    }
+}
+
+typeEffect();
+
+
+/* =========================================
+   MUSIC
+========================================= */
+
+const music =
+    document.getElementById("backgroundMusic");
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+
+        music.pause();
+        musicPlaying = false;
+
+    } else {
+
+        music.play().then(function() {
+            musicPlaying = true;
+        }).catch(function() {
+            musicPlaying = false;
+        });
+
+    }
+
+}
+
+
+/* =========================================
+   SCROLL / REVEAL ANIMATION
+========================================= */
+
+const revealElements = document.querySelectorAll(
+    ".profile-image, .profile-info .section, .lower-section"
+);
+
+const revealObserver = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("revealed");
+
+            } else {
+
+                entry.target.classList.remove("revealed");
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach(function(element) {
+
+    revealObserver.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>

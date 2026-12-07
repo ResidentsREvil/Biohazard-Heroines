@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jill Valentine | BIOHAZARD: HEROINES</title>
+
+<style>
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #02060b;
+    color: #eeeeee;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0, 10, 20, 0.88),
+            rgba(2, 6, 11, 0.97)
+        ),
+        radial-gradient(
+            circle at center,
+            #07345c,
+            #02060b 70%
+        );
+
+    border-bottom: 1px solid #0b4f82;
+
+    box-shadow:
+        0 0 25px rgba(0, 90, 160, 0.35);
+}
+
+.header-title {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 8px #1689d8,
+        0 0 20px rgba(0, 110, 210, 0.7);
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 4px;
+    color: #39a9ff;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+    display: inline-block;
+    margin: 25px 0 0 3%;
+    padding: 12px 22px;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #0b5d96;
+    background: rgba(2, 22, 38, 0.75);
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #064b7a;
+    box-shadow: 0 0 15px rgba(20, 150, 255, 0.4);
+}
+
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 10px 16px;
+    background: rgba(2, 10, 18, 0.92);
+    color: #ffffff;
+    border: 1px solid #0b5d96;
+    border-radius: 4px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: #064b7a;
+    box-shadow: 0 0 15px rgba(20, 150, 255, 0.45);
+}
+
+
+/* =========================================
+   MAIN PROFILE
+========================================= */
+
+.profile-wrapper {
+    width: min(1450px, 94%);
+    margin: 70px auto;
+}
+
+
+/* =========================================
+   IMAGE + RIGHT INFORMATION
+========================================= */
+
+.profile-main {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    gap: 35px;
+    align-items: start;
+}
+
+
+/* =========================================
+   JILL IMAGE
+========================================= */
+
+.profile-image {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 700px;
+    padding: 0;
+}
+
+.profile-image img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 850px;
+    object-fit: contain;
+
+    border: 1px solid #0b4f82;
+
+    box-shadow:
+        0 0 18px rgba(0, 100, 180, 0.4),
+        0 0 45px rgba(0, 50, 100, 0.25);
+}
+
+
+/* =========================================
+   RIGHT INFORMATION
+========================================= */
+
+.profile-info {
+    padding: 8px 20px 0 15px;
+}
+
+.section {
+    margin-bottom: 34px;
+}
+
+.section h2 {
+    margin: 0 0 13px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #39a9ff;
+    border-bottom: 1px solid #0b4168;
+    padding-bottom: 8px;
+
+    text-shadow:
+        0 0 8px rgba(20, 150, 255, 0.45);
+}
+
+.section p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #dddddd;
+}
+
+.section ul {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.section li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #dddddd;
+}
+
+.section strong {
+    color: #ffffff;
+}
+
+.occupation {
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+}
+
+
+/* =========================================
+   SCROLL / REVEAL ANIMATIONS
+========================================= */
+
+.profile-image,
+.section,
+.lower-section {
+    opacity: 0;
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.profile-image {
+    transform: translateX(-60px);
+}
+
+.section {
+    transform: translateX(60px);
+}
+
+.lower-section {
+    transform: translateY(55px);
+}
+
+.profile-image.revealed,
+.section.revealed,
+.lower-section.revealed {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.profile-info .section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.profile-info .section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.profile-info .section:nth-child(3) {
+    transition-delay: 0.25s;
+}
+
+.profile-info .section:nth-child(4) {
+    transition-delay: 0.35s;
+}
+
+.lower-section:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.lower-section:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+
+/* =========================================
+   LOWER CONTENT
+========================================= */
+
+.lower-content {
+    margin-top: 65px;
+}
+
+.lower-section {
+    margin-bottom: 55px;
+}
+
+.lower-section h2 {
+    margin: 0 0 18px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: #39a9ff;
+    border-bottom: 1px solid #0b4168;
+    padding-bottom: 10px;
+
+    text-shadow:
+        0 0 9px rgba(20, 150, 255, 0.45);
+}
+
+.lower-section h3 {
+    margin: 25px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   TABLES
+========================================= */
+
+.appearances-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(1, 12, 22, 0.85);
+}
+
+.appearances-table th,
+.appearances-table td {
+    padding: 14px 16px;
+    border: 1px solid #0a304b;
+    text-align: left;
+    font-size: 16px;
+}
+
+.appearances-table th {
+    color: #39a9ff;
+    background: rgba(0, 70, 120, 0.22);
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.appearances-table td {
+    color: #dddddd;
+}
+
+.appearances-table tr:hover {
+    background: rgba(0, 90, 150, 0.18);
+}
+
+
+/* =========================================
+   GAME LINKS
+========================================= */
+
+.game-link {
+    color: #eeeeee;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.game-link:hover {
+    color: #39a9ff;
+    text-shadow: 0 0 7px rgba(30, 160, 255, 0.75);
+}
+
+
+/* =========================================
+   CONTRIBUTOR ICONS / LINKS
+========================================= */
+
+.contributor {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 3px 12px 3px 0;
+    vertical-align: middle;
+}
+
+.contributor img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 1px solid #0b5d96;
+}
+
+.contributor a {
+    color: #eeeeee;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.contributor a:hover {
+    color: #39a9ff;
+    text-shadow: 0 0 7px rgba(30, 160, 255, 0.75);
+}
+
+.contributor-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.contributor-note img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #0b5d96;
+}
+
+
+/* =========================================
+   FUN FACTS
+========================================= */
+
+.fun-facts {
+    padding-left: 25px;
+}
+
+.fun-facts li {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dddddd;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+    border-top: 1px solid #082438;
+}
+
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #02060b;
+    transition: opacity 0.8s ease;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-title {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 55px);
+    letter-spacing: 6px;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #1689d8,
+        0 0 25px rgba(0, 120, 220, 0.65);
+
+    animation: loadingPulse 1.5s infinite alternate;
+}
+
+.loading-line {
+    width: 230px;
+    height: 2px;
+    margin: 25px auto 0;
+    background: #1689d8;
+    box-shadow: 0 0 12px #1689d8;
+    animation: loadingLine 1.4s infinite;
+}
+
+@keyframes loadingPulse {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes loadingLine {
+    0% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(0.2);
+        opacity: 0.4;
+    }
+}
+
+
+/* =========================================
+   OUTFIT GALLERY
+========================================= */
+
+.outfit-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(1, 12, 22, 0.85);
+    border: 1px solid #0a304b;
+}
+
+.outfit-gallery img {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid #0b4f82;
+    box-shadow: 0 0 18px rgba(0, 100, 180, 0.3);
+}
+
+.timeline-note {
+    margin-top: 14px !important;
+    color: #aaaaaa !important;
+    font-size: 14px !important;
+}
+
+
+/* =========================================
+   JILL VALENTINE
+   HISTORY / VILLAIN TIMELINE
+========================================= */
+
+.jill-villain-timeline {
+    width: 100%;
+    padding: 55px 0;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        rgba(4, 20, 34, 0.95),
+        rgba(2, 6, 11, 0.98)
+    );
+}
+
+.jill-villain-timeline .timeline-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.jill-villain-timeline .timeline-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 10px rgba(22, 137, 216, 0.7),
+        0 0 22px rgba(0, 100, 180, 0.4);
+}
+
+.jill-villain-timeline .timeline-heading p {
+    color: #999999;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+
+/* HORIZONTAL TIMELINE */
+
+.jill-timeline-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #1689d8 #111111;
+    padding-bottom: 12px;
+}
+
+.jill-timeline-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.jill-timeline-wrapper::-webkit-scrollbar-track {
+    background: #111111;
+}
+
+.jill-timeline-wrapper::-webkit-scrollbar-thumb {
+    background: #1689d8;
+    border-radius: 10px;
+}
+
+.jill-timeline-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #39a9ff;
+}
+
+.jill-timeline-track {
+    display: flex;
+    position: relative;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 45px 30px;
+    gap: 0;
+}
+
+.jill-timeline-track::before {
+    content: "";
+    position: absolute;
+    top: 37px;
+    left: 45px;
+    right: 45px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #07345c,
+        #1689d8,
+        #39a9ff,
+        #07345c
+    );
+
+    box-shadow: 0 0 10px rgba(22, 137, 216, 0.6);
+}
+
+
+/* EACH YEAR */
+
+.jill-timeline-item {
+    position: relative;
+    flex: 0 0 285px;
+    padding: 0 18px;
+}
+
+.jill-timeline-year {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.jill-timeline-year span {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #39a9ff;
+    margin-bottom: 13px;
+}
+
+.jill-timeline-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #1689d8;
+    border: 3px solid #02060b;
+    outline: 2px solid #39a9ff;
+    box-shadow: 0 0 12px rgba(22, 137, 216, 0.8);
+    z-index: 2;
+}
+
+
+/* EVENT CONTENT */
+
+.jill-timeline-content {
+    min-height: 285px;
+    padding: 20px 17px;
+
+    background: linear-gradient(
+        145deg,
+        #071c2d,
+        #050d16 75%
+    );
+
+    border: 1px solid #0a304b;
+    border-top: 2px solid #1689d8;
+    border-radius: 5px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.jill-timeline-content:hover {
+    border-color: #39a9ff;
+    box-shadow: 0 0 16px rgba(22, 137, 216, 0.2);
+}
+
+.jill-timeline-content h3 {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+    line-height: 1.4;
+}
+
+
+/* VILLAIN PORTRAIT ICONS */
+
+.jill-villain-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.jill-villain {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 68px;
+    text-align: center;
+}
+
+.jill-villain img {
+    display: block;
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+    border: 1px solid #0b5d96;
+    filter: brightness(0.9);
+
+    transition:
+        filter 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.jill-villain img:hover {
+    filter: brightness(1.1);
+    border-color: #39a9ff;
+}
+
+.jill-villain span {
+    color: #a9cce5;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    line-height: 1.3;
+    margin-top: 6px;
+}
+
+
+/* MISSION DESCRIPTION */
+
+.jill-mission {
+    border-top: 1px solid #0a304b;
+    padding-top: 13px;
+}
+
+.jill-mission strong {
+    display: block;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #39a9ff;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.jill-mission p {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #aaaaaa;
+    margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .profile-main {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        min-height: auto;
+        margin-bottom: 30px;
+    }
+
+    .profile-image img {
+        max-width: 95%;
+        max-height: 750px;
+    }
+
+    .profile-info {
+        padding: 0;
+    }
+
+    .header-title {
+        letter-spacing: 4px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .profile-wrapper {
+        width: 92%;
+        margin-top: 40px;
+    }
+
+    .profile-image img {
+        max-width: 100%;
+        max-height: 650px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .section p,
+    .section li,
+    .fun-facts li,
+    .appearances-table th,
+    .appearances-table td {
+        font-size: 14px;
+    }
+
+    .music-button {
+        top: 10px;
+        right: 10px;
+    }
+
+    .jill-villain-timeline {
+        padding: 40px 0;
+    }
+
+    .jill-villain-timeline .timeline-heading h2 {
+        font-size: 23px;
+    }
+
+    .jill-timeline-item {
+        flex-basis: 260px;
+    }
+
+    .jill-timeline-content {
+        padding: 16px 13px;
+    }
+
+    .jill-villain img {
+        width: 55px;
+        height: 55px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-image,
+    .section,
+    .lower-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     LOADING SCREEN
+========================================= -->
+
+<div id="loading-screen">
+
+    <div class="loading-content">
+
+        <div class="loading-title">
+            BIOHAZARD: HEROINES
+        </div>
+
+        <div class="loading-line"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     MUSIC
+========================================= -->
+
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()">
+    ♪ MUSIC
+</button>
+
+
+<!-- =========================================
+     BACK TO CHARACTERS
+========================================= -->
+
+<a href="characters.html" class="back-button">
+    ← BACK TO CHARACTERS
+</a>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-title">
+        <span id="typewriter"></span>
+        <span class="cursor">|</span>
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     PROFILE
+========================================= -->
+
+<main class="profile-wrapper">
+
+
+    <div class="profile-main">
+
+
+        <!-- LEFT: JILL IMAGE -->
+
+        <div class="profile-image">
+
+            <img
+                src="jill pictures/jill2.jpg"
+                alt="Jill Valentine"
+            >
+
+        </div>
+
+
+        <!-- RIGHT: INFORMATION -->
+
+        <div class="profile-info">
+
+
+            <section class="section">
+
+                <h2>BIO</h2>
+
+                <p>
+                    A former S.T.A.R.S. officer and founding member
+                    of the BSAA, Jill Valentine is one of the series’
+                    most experienced bioterrorism operatives. Known for
+                    her intelligence, composure, and adaptability, she
+                    has repeatedly survived some of the most dangerous
+                    outbreaks in the Resident Evil universe.
+                </p>
+
+            </section>
+
+
+            <section class="section">
+
+                <h2>FEATS</h2>
+
+                <ul>
+
+                    <li>
+                        Survived the
+                        <strong>Spencer Mansion / Arklay Mountains outbreak</strong>
+                    </li>
+
+                    <li>
+                        Survived the
+                        <strong>Raccoon City outbreak</strong>
+                    </li>
+
+                    <li>
+                        Defeated <strong>Nemesis</strong>
+                    </li>
+
+                    <li>
+                        Co-founded the <strong>BSAA</strong>
+                    </li>
+
+                    <li>
+                        Dismantled the terrorist group
+                        <strong>Il Veltro</strong>
+                    </li>
+
+                    <li>
+                        Survived years of forced experimentation
+                        and mind control under
+                        <strong>Wesker</strong>
+                    </li>
+
+                    <li>
+                        Helped stop a global viral outbreak in
+                        <strong><em>Resident Evil: Death Island</em></strong>
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <section class="section">
+
+                <h2>SKILLS</h2>
+
+                <ul>
+
+                    <li>
+                        <strong>Master of Unlocking</strong>
+                        — exceptional lockpicking ability
+                    </li>
+
+                    <li>
+                        <strong>Highly Intelligent &amp; Strategic</strong>
+                    </li>
+
+                    <li>
+                        <strong>Advanced Military Tactics</strong>
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+            <section class="section">
+
+                <h2>OCCUPATION</h2>
+
+                <p class="occupation">
+
+                    <strong>Former S.T.A.R.S. Member</strong><br>
+                    <strong>BSAA Agent</strong><br>
+                    <strong>Special Field Agent</strong>
+
+                </p>
+
+            </section>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         LOWER CONTENT
+    ====================================== -->
+
+    <div class="lower-content">
+
+
+        <!-- =================================
+             APPEARANCES
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>APPEARANCES</h2>
+
+            <h3>GAMES</h3>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Year</th>
+                    <th>Title</th>
+                </tr>
+
+                <tr>
+                    <td><strong>1996</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+1+1996"
+                           target="_blank">
+                            <em>Resident Evil 1</em>
+                        </a>
+                        — <strong>First Appearance</strong>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>1999</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+3+Nemesis"
+                           target="_blank">
+                            <em>Resident Evil 3: Nemesis</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2002</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+1+Remake+2002"
+                           target="_blank">
+                            <em>Resident Evil 1 (Remake)</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2007</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+The+Umbrella+Chronicles"
+                           target="_blank">
+                            <em>Resident Evil: The Umbrella Chronicles</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2009</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+5"
+                           target="_blank">
+                            <em>Resident Evil 5</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2011</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+The+Mercenaries+3D"
+                           target="_blank">
+                            <em>Resident Evil: The Mercenaries 3D</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2012</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Revelations"
+                           target="_blank">
+                            <em>Resident Evil: Revelations</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2012</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Operation+Raccoon+City"
+                           target="_blank">
+                            <em>Resident Evil: Operation Raccoon City</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2020</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+3+Remake"
+                           target="_blank">
+                            <em>Resident Evil 3 (Remake)</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2020</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Resistance"
+                           target="_blank">
+                            <em>Resident Evil: Resistance</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2022</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+ReVerse"
+                           target="_blank">
+                            <em>Resident Evil Re:Verse</em>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>2023</strong></td>
+                    <td>
+                        <a class="game-link"
+                           href="https://www.google.com/search?q=Resident+Evil+Death+Island"
+                           target="_blank">
+                            <em>Resident Evil: Death Island</em>
+                        </a>
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================
+             FUN FACTS
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>FUN FACTS</h2>
+
+            <ul class="fun-facts">
+
+                <li>
+                    Jill is of
+                    <strong>French and Japanese heritage</strong>,
+                    with a Japanese-descended mother.
+                </li>
+
+                <li>
+                    The
+                    <strong><em>Resident Evil: The Umbrella Conspiracy</em></strong>
+                    novelization states that Jill learned lockpicking
+                    from her criminal father.
+                </li>
+
+                <li>
+                    Jill was the
+                    <strong>first playable female protagonist
+                    in survival horror</strong>, appearing in the
+                    original <em>Resident Evil</em> in 1996.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- =================================
+             VOICE ACTOR EVOLUTION
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>VOICE ACTOR EVOLUTION</h2>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Game / Appearance</th>
+                    <th>English Voice Performer</th>
+                </tr>
+
+                <tr>
+                    <td><em>Resident Evil</em> (1996)</td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/liz.jpg" alt="Una Kavanagh">
+                            <a href="https://www.google.com/search?q=Lisa+Faye" target="_blank" rel="noopener noreferrer">Lisa Faye</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><em>Resident Evil 3: Nemesis</em> (1999)</td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/cath.jpg" alt="Catherine Disher">
+                            <a href="https://www.google.com/search?q=Catherine+Disher" target="_blank" rel="noopener noreferrer">Catherine Disher</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><em>Resident Evil</em> (2002 Remake)</td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/hed.jpg" alt="Heidi Anderson">
+                            <a href="https://www.google.com/search?q=Heidi+Anderson+Resident+Evil" target="_blank" rel="noopener noreferrer">Heidi Anderson</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <em>The Umbrella Chronicles</em> (2007), <em>The Mercenaries 3D</em> (2011)
+                        and <em>Resident Evil 5</em> (2009)
+                    </td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/pat.jpg" alt="Patricia Ja Lee">
+                            <a href="https://www.google.com/search?q=Patricia+Ja+Lee" target="_blank" rel="noopener noreferrer">Patricia Ja Lee</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <em>Resident Evil: Revelations</em> (2012)
+                        and <em>Resident Evil: Operation Raccoon City</em>
+                    </td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/micha.jpg" alt="Michelle Ruff">
+                            <a href="https://www.google.com/search?q=Michelle+Ruff" target="_blank" rel="noopener noreferrer">Michelle Ruff</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <em>Resident Evil 3</em> (2020 Remake)
+                        and <em>Death Island</em> (2023)
+                    </td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/nic.jpg" alt="Nicole Tompkins">
+                            <a href="https://www.google.com/search?q=Nicole+Tompkins" target="_blank" rel="noopener noreferrer">Nicole Tompkins</a>
+                        </div>
+                    </td>
+                </tr>
+
+            </table>
+
+            <p class="timeline-note">
+                Japanese voice performance:
+                <span class="contributor-note">
+                    <img src="images/ats.jpg" alt="Atsuko Yuya">
+                    <a class="game-link" href="https://www.google.com/search?q=Atsuko+Yuya" target="_blank" rel="noopener noreferrer">Atsuko Yuya</a>
+                </span>
+                has voiced Jill in Japanese-language versions of the games.
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             FACE MODELS
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>FACE MODELS</h2>
+
+            <table class="appearances-table">
+
+                <tr>
+                    <th>Game</th>
+                    <th>Contributor</th>
+                    <th>Contribution</th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <em>The Umbrella Chronicles</em> (2007),
+                        <em>Resident Evil Remake</em> (2002),
+                        <em>Mercenaries 3D</em> (2011),
+                        and <em>Resident Evil 5</em> (2009)
+                    </td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/jul.jpg" alt="Julia Voth">
+                            <a href="https://www.google.com/search?q=Julia+Voth" target="_blank" rel="noopener noreferrer">Julia Voth</a>
+                        </div>
+                    </td>
+                    <td>Face Model / Likeness</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <em>Resident Evil: Revelations</em>
+                        and <em>Operation Raccoon City</em> (2012)
+                    </td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/amra.jpg" alt="Amra Silajdžić">
+                            <a href="https://www.google.com/search?q=Amra+Silajdzic" target="_blank" rel="noopener noreferrer">Amra Silajdžić</a>
+                        </div>
+                    </td>
+                    <td>Face Model / Likeness</td>
+                </tr>
+
+                <tr>
+                    <td><em>Resident Evil 3</em> (Remake 2020)</td>
+                    <td>
+                        <div class="contributor">
+                            <img src="images/sash.jpg" alt="Sasha Zotova">
+                            <a href="https://www.google.com/search?q=Sasha+Zotova" target="_blank" rel="noopener noreferrer">Sasha Zotova</a>
+                        </div>
+                    </td>
+                    <td>Face Model / Likeness</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================
+             HISTORY
+        ================================== -->
+
+        <section class="lower-section jill-villain-timeline">
+
+            <div class="timeline-heading">
+
+                <h2>HISTORY / VILLAIN TIMELINE</h2>
+
+                <p>
+                    Jill Valentine's major encounters throughout
+                    Resident Evil history
+                </p>
+
+            </div>
+
+
+            <div class="jill-timeline-wrapper">
+
+                <div class="jill-timeline-track">
+
+
+                    <!-- 1998: RESIDENT EVIL 1 -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>1998</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>Resident Evil 1</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/wesker.jpg" alt="Albert Wesker">
+                                    <span>Albert Wesker</span>
+                                </div>
+
+                                <div class="jill-villain">
+                                    <img src="images/lisa.jpg" alt="Lisa Trevor">
+                                    <span>Lisa Trevor</span>
+                                </div>
+
+                                <div class="jill-villain">
+                                    <img src="images/ty.jpg" alt="Tyrant">
+                                    <span>Tyrant</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Investigate the mansion murders,
+                                    survive the Arklay outbreak, and
+                                    escape the Spencer Estate.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 1998: RESIDENT EVIL 3 -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>1998</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>Resident Evil 3: Nemesis</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/nem.jpg" alt="Nemesis">
+                                    <span>Nemesis</span>
+                                </div>
+
+                                <div class="jill-villain">
+                                    <img src="images/nich.jpg" alt="Nicholai">
+                                    <span>Nicholai</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Escape Raccoon City while surviving
+                                    Nemesis's pursuit and uncovering
+                                    Umbrella's actions.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2003: UMBRELLA CHRONICLES -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>2003</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>The Umbrella Chronicles</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/sergei.jpg" alt="Sergei Vladimir">
+                                    <span>Sergei Vladimir</span>
+                                </div>
+
+                                <div class="jill-villain">
+                                    <img src="images/talos.jpg" alt="T-A.L.O.S.">
+                                    <span>T-A.L.O.S.</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Join Chris Redfield in Umbrella's
+                                    downfall and confront Sergei's
+                                    final weapon, T-A.L.O.S.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2005: REVELATIONS -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>2005</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>Resident Evil: Revelations</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/norman.jpg" alt="Jack Norman">
+                                    <span>Jack Norman</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Investigate the Queen Zenobia,
+                                    uncover Il Veltro's conspiracy,
+                                    and stop the T-Abyss threat.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2006: LOST IN NIGHTMARES -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>2006</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>Lost in Nightmares</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/wesker.jpg" alt="Albert Wesker">
+                                    <span>Albert Wesker</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Accompany Chris Redfield to
+                                    investigate Spencer's estate
+                                    and confront Wesker.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2009: RESIDENT EVIL 5 -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>2009</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>Resident Evil 5</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/wesker.jpg" alt="Albert Wesker">
+                                    <span>Albert Wesker</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Break free from Wesker's control
+                                    and help Chris and Sheva stop
+                                    his global bioterrorism plan.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2015: RESIDENT EVIL DEATH ISLAND -->
+
+                    <div class="jill-timeline-item">
+
+                        <div class="jill-timeline-year">
+                            <span>2015</span>
+                            <div class="jill-timeline-dot"></div>
+                        </div>
+
+                        <div class="jill-timeline-content">
+
+                            <h3>Resident Evil: Death Island</h3>
+
+                            <div class="jill-villain-list">
+
+                                <div class="jill-villain">
+                                    <img src="images/dyl.jpg" alt="Dylan Blake">
+                                    <span>Dylan Blake</span>
+                                </div>
+
+                                <div class="jill-villain">
+                                    <img src="images/Maria.jpg" alt="Maria Gomez">
+                                    <span>Maria Gomez</span>
+                                </div>
+
+                            </div>
+
+                            <div class="jill-mission">
+                                <strong>MISSION</strong>
+                                <p>
+                                    Investigate Alcatraz Island and
+                                    stop Dylan Blake's bioterrorist threat.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             OUTFIT COLLECTION
+        ================================== -->
+
+        <section class="lower-section">
+
+            <h2>OUTFIT COLLECTION ACROSS RESIDENT EVIL HISTORY</h2>
+
+            <div class="outfit-gallery">
+
+                <img
+                    src="jill pictures/Tactical Mannequin Outfit Lineup.png"
+                    alt="Jill Valentine tactical mannequin outfit lineup"
+                >
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    BIOHAZARD: HEROINES
+    &nbsp;|&nbsp;
+    FAN-MADE PROJECT
+
+</footer>
+
+
+<script>
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const loadingScreen =
+            document.getElementById("loading-screen");
+
+        loadingScreen.style.opacity = "0";
+
+        setTimeout(function() {
+
+            loadingScreen.style.display = "none";
+
+        }, 800);
+
+    }, 1200);
+
+});
+
+
+/* =========================================
+   TYPEWRITER
+========================================= */
+
+const text = "JILL VALENTINE";
+
+const typewriter =
+    document.getElementById("typewriter");
+
+let index = 0;
+
+let deleting = false;
+
+function typeEffect() {
+
+    if (!deleting) {
+
+        typewriter.textContent =
+            text.substring(0, index + 1);
+
+        index++;
+
+        if (index === text.length) {
+
+            setTimeout(function() {
+
+                deleting = true;
+
+                typeEffect();
+
+            }, 1800);
+
+            return;
+
+        }
+
+        setTimeout(typeEffect, 180);
+
+    }
+
+    else {
+
+        typewriter.textContent =
+            text.substring(0, index - 1);
+
+        index--;
+
+        if (index === 0) {
+
+            deleting = false;
+
+            setTimeout(typeEffect, 500);
+
+            return;
+
+        }
+
+        setTimeout(typeEffect, 100);
+
+    }
+
+}
+
+typeEffect();
+
+
+/* =========================================
+   MUSIC
+========================================= */
+
+const music =
+    document.getElementById("backgroundMusic");
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+
+        music.pause();
+
+        musicPlaying = false;
+
+    }
+
+    else {
+
+        music.play().catch(function() {});
+
+        musicPlaying = true;
+
+    }
+
+}
+
+
+/* =========================================
+   SCROLL / REVEAL ANIMATIONS
+========================================= */
+
+const revealElements = document.querySelectorAll(
+    ".profile-image, .section, .lower-section"
+);
+
+const revealObserver = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("revealed");
+
+            } else {
+
+                entry.target.classList.remove("revealed");
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+revealElements.forEach(function(element) {
+
+    revealObserver.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
