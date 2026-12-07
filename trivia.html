@@ -69,6 +69,38 @@ nav a.active {
 }
 
 /* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    padding: 12px 18px;
+    background: #111;
+    border: 1px solid #555;
+    color: #aaa;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.music-button:hover {
+    border-color: #d71920;
+    color: white;
+    box-shadow: 0 0 15px rgba(215,25,32,.25);
+}
+
+.music-button.playing {
+    border-color: #d71920;
+    color: #d71920;
+    text-shadow: 0 0 8px rgba(215,25,32,.5);
+}
+
+/* =========================================
    TITLE
 ========================================= */
 
@@ -360,6 +392,13 @@ footer {
     .quiz-top {
         font-size: 9px;
     }
+
+    .music-button {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 13px;
+        font-size: 9px;
+    }
 }
 </style>
 </head>
@@ -377,6 +416,14 @@ footer {
         <a href="about.html">ABOUT</a>
     </nav>
 </header>
+
+<!-- MUSIC -->
+
+<audio id="backgroundMusic" src="music.mp3" loop preload="auto"></audio>
+
+<button class="music-button" id="music-button" aria-pressed="false">
+    ♪ MUSIC: OFF
+</button>
 
 <main>
 
@@ -483,6 +530,44 @@ typeTitle();
 
 
 /* =========================================
+   MUSIC CONTROL
+========================================= */
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("music-button");
+
+musicButton.addEventListener("click", async () => {
+
+    if (backgroundMusic.paused) {
+
+        try {
+            await backgroundMusic.play();
+
+            musicButton.textContent = "♪ MUSIC: ON";
+            musicButton.classList.add("playing");
+            musicButton.setAttribute("aria-pressed", "true");
+        }
+
+        catch (error) {
+            musicButton.textContent = "♪ MUSIC: OFF";
+            musicButton.classList.remove("playing");
+            musicButton.setAttribute("aria-pressed", "false");
+        }
+
+    }
+
+    else {
+        backgroundMusic.pause();
+
+        musicButton.textContent = "♪ MUSIC: OFF";
+        musicButton.classList.remove("playing");
+        musicButton.setAttribute("aria-pressed", "false");
+    }
+
+});
+
+
+/* =========================================
    QUIZ QUESTIONS
    Order: Jill → Ada → Claire → Grace
 ========================================= */
@@ -528,17 +613,17 @@ const questions = [
 },
 {
     character: "JILL VALENTINE",
-    question: "What nickname is commonly associated with Jill in Resident Evil 3?",
+    question: "What nickname does Barry Burton famously give Jill Valentine?",
     options: ["The Queen", "The Master of Unlocking", "The Survivor", "The Commander"],
     answer: 1,
-    explanation: "Barry famously calls Jill the Master of Unlocking in Resident Evil."
+    explanation: "Barry famously calls Jill the Master of Unlocking in the original Resident Evil."
 },
 {
     character: "JILL VALENTINE",
-    question: "Which bioweapon relentlessly pursues Jill in Resident Evil 3?",
-    options: ["Mr. X", "Nemesis", "William Birkin", "Ustanak"],
-    answer: 1,
-    explanation: "Nemesis is the Tyrant-like bioweapon sent to eliminate the remaining S.T.A.R.S. members."
+    question: "Which chemical compound was used to control Jill's actions in Resident Evil 5?",
+    options: ["P30", "NE-α Parasite", "Las Plagas", "T-Virus"],
+    answer: 0,
+    explanation: "Wesker used the P30 chemical to control Jill's actions and keep her under his influence. It was delivered through a device attached to her chest."
 },
 {
     character: "JILL VALENTINE",
@@ -615,17 +700,17 @@ const questions = [
 },
 {
     character: "ADA WONG",
-    question: "Which weapon is strongly associated with Ada in Resident Evil 2?",
+    question: "Which weapon is strongly associated with Ada throughout the history of Resident Evil?",
     options: ["Bowgun", "Rocket launcher", "Shotgun", "Flamethrower"],
     answer: 0,
-    explanation: "Ada uses a bowgun during her playable sections in the original Resident Evil 2."
+    explanation: "Ada has used crossbow-style weapons across multiple entries, including RE2, RE4 (2005) and RE6, making it a recurring part of her weapon identity."
 },
 {
     character: "ADA WONG",
-    question: "In Resident Evil 6, which character shares a campaign connection with Ada?",
-    options: ["Jake Muller", "Helena Harper", "Sherry Birkin", "Piers Nivans"],
-    answer: 2,
-    explanation: "Sherry's campaign intersects with Ada's story during Resident Evil 6."
+    question: "Which organization was responsible for the C-virus outbreak in Resident Evil 6?",
+    options: ["Umbrella Corporation", "Neo-Umbrella", "The Connections", "Tricell"],
+    answer: 1,
+    explanation: "Neo-Umbrella was led by Carla Radames, who had been transformed to resemble Ada Wong."
 },
 {
     character: "ADA WONG",
@@ -695,17 +780,17 @@ const questions = [
 },
 {
     character: "CLAIRE REDFIELD",
-    question: "Which character does Claire encounter again during Code: Veronica?",
+    question: "Which character does Claire encounter during Code: Veronica?",
     options: ["Steve Burnside", "Ethan Winters", "Piers Nivans", "Luis Serra"],
     answer: 0,
     explanation: "Steve Burnside is another prisoner Claire meets on Rockfort Island."
 },
 {
     character: "CLAIRE REDFIELD",
-    question: "What is Claire's main motivation in Resident Evil 2?",
-    options: ["Finding a vaccine", "Finding Chris", "Capturing Ada", "Destroying the BSAA"],
-    answer: 1,
-    explanation: "Claire's journey begins with her search for Chris, her missing brother."
+    question: "Which character from the cancelled Resident Evil 1.5 project was later reimagined as Claire Redfield?",
+    options: ["Elza Walker", "Jessica Sherawat", "Linda", "Evelyn"],
+    answer: 0,
+    explanation: "Elza Walker was a motorcycle-loving college student in the original Resident Evil 1.5 concept. After the project was reworked, elements of her character were carried over into Claire Redfield."
 },
 
 /* GRACE ASHCROFT */
@@ -763,8 +848,7 @@ const questions = [
     ],
     answer: 0,
     explanation: "Alyssa Ashcroft was a journalist who survived the Raccoon City outbreak."
-}, 
-
+},
 {
     character: "GRACE ASHCROFT",
     question: "Which earlier outbreak is part of Grace's family history?",
@@ -814,6 +898,7 @@ function loadQuestion() {
     const q = questions[currentQuestion];
 
     questionElement.textContent = q.question;
+
     questionNumber.textContent =
         "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
 
@@ -836,6 +921,7 @@ function loadQuestion() {
         const button = document.createElement("button");
 
         button.className = "answer";
+
         button.textContent =
             String.fromCharCode(65 + index) + ". " + option;
 
@@ -876,15 +962,19 @@ function selectAnswer(selectedIndex) {
     });
 
     if (selectedIndex === q.answer) {
+
         score++;
 
         feedbackElement.innerHTML =
             "<strong>✓ CORRECT!</strong><br>" + q.explanation;
+
     }
 
     else {
+
         feedbackElement.innerHTML =
             "<strong>✕ INCORRECT.</strong><br>" + q.explanation;
+
     }
 
     feedbackElement.classList.add("show");
