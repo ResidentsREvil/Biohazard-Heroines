@@ -1,555 +1,400 @@
-<!DOCTYPE html>
 
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Claire Redfield | Biohazard: Heroines</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 9999;
+    background: rgba(0,0,0,.75);
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 12px 18px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s ease;
+    box-shadow: 0 0 15px rgba(0,0,0,.5);
+}
+
+.music-button:hover {
+    color: white;
+    border-color: #d71920;
+    background: #120608;
+    box-shadow: 0 0 20px rgba(215,25,32,.35);
+}
+
+.music-button.playing {
+    color: #d71920;
+    border-color: #d71920;
+    text-shadow: 0 0 10px rgba(215,25,32,.7);
+    box-shadow: 0 0 20px rgba(215,25,32,.25);
+}
+
+
+/* =========================
+   BACK
+========================= */
+
+.back {
+    position: fixed;
+    top: 25px;
+    left: 30px;
+    color: #777;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    z-index: 10;
+    transition: .3s;
+}
+
+.back:hover {
+    color: #d71920;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+    padding: 105px 20px 55px;
+    border-bottom: 1px solid #242424;
+    background:
+        radial-gradient(
+            circle,
+            rgba(130, 0, 15, .16),
+            transparent 65%
+        );
+}
+
+.small-title {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-bottom: 18px;
+}
+
 
-    <title>Claire Redfield | Biohazard: Heroines</title>
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        body {
-
-            margin: 0;
-
-            background: #080808;
-
-            color: white;
-
-            font-family:
-                "Trebuchet MS",
-                Arial,
-                sans-serif;
-        }
-
-
-        /* =========================
-           MUSIC BUTTON
-        ========================= */
-
-        .music-button {
-
-            position: fixed;
-
-            top: 25px;
-            right: 30px;
-
-            z-index: 9999;
-
-            background:
-                rgba(0,0,0,.75);
-
-            color: #aaa;
-
-            border: 1px solid #333;
-
-            padding: 12px 18px;
-
-            font-family:
-                "Trebuchet MS",
-                Arial,
-                sans-serif;
-
-            font-size: 9px;
-
-            letter-spacing: 3px;
-
-            cursor: pointer;
-
-            transition: .3s ease;
-
-            box-shadow:
-                0 0 15px rgba(0,0,0,.5);
-        }
-
-
-        .music-button:hover {
-
-            color: white;
-
-            border-color: #d71920;
-
-            background: #120608;
-
-            box-shadow:
-                0 0 20px rgba(215,25,32,.35);
-        }
-
-
-        .music-button.playing {
-
-            color: #d71920;
-
-            border-color: #d71920;
-
-            text-shadow:
-                0 0 10px rgba(215,25,32,.7);
-
-            box-shadow:
-                0 0 20px rgba(215,25,32,.25);
-        }
-
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        header {
-
-            padding: 25px 50px;
-
-            border-bottom: 1px solid #333;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-
-        header h1 {
-
-            margin: 0;
-
-            color: #d71920;
-
-            font-size: 24px;
-
-            letter-spacing: 2px;
-
-            text-shadow:
-                0 0 8px rgba(215,25,32,.5);
-        }
-
-
-        .back {
-
-            color: white;
-
-            text-decoration: none;
-
-            border: 1px solid #444;
-
-            padding: 10px 18px;
-
-            transition: .3s;
-        }
-
-
-        .back:hover {
-
-            color: #d71920;
-
-            border-color: #d71920;
-
-            box-shadow:
-                0 0 12px rgba(215,25,32,.25);
-        }
-
-
-        /* =========================
-           MAIN HERO
-        ========================= */
-
-        .hero {
-
-            min-height: 750px;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            text-align: center;
-
-            padding: 80px 30px;
-
-            background:
-
-                radial-gradient(
-
-                    circle at center,
-
-                    #18090b 0%,
-
-                    #080808 65%
-
-                );
-        }
-
-
-        .hero-content {
-
-            width: 100%;
-
-            max-width: 1000px;
-        }
-
-
-        /* =========================
-           CLAIRE NAME
-        ========================= */
-
-        .hero h2 {
-
-            margin: 0 0 45px;
-
-            font-size: 90px;
-
-            font-weight: 700;
-
-            letter-spacing: 4px;
-
-            line-height: 1;
-
-            color: white;
-
-            text-shadow:
-                0 0 10px rgba(255,255,255,.3);
-        }
-
-
-        .hero h2 span {
-
-            color: #d71920;
-
-            text-shadow:
-
-                0 0 10px rgba(215,25,32,.7),
-
-                0 0 25px rgba(215,25,32,.35);
-        }
-
-
-        /* =========================
-           TYPEWRITER
-        ========================= */
-
-        .typewriter {
-
-            display: inline-block;
-
-            overflow: hidden;
-
-            white-space: nowrap;
-
-            width: 0;
-
-            border-right:
-                3px solid #d71920;
-
-            animation:
-
-                typingLoop
-                5s
-                steps(30, end)
-                infinite,
-
-                cursorBlink
-                .7s
-                step-end
-                infinite;
-        }
-
-
-        @keyframes typingLoop {
-
-            0% {
-                width: 0;
-            }
-
-            40% {
-                width: 100%;
-            }
-
-            60% {
-                width: 100%;
-            }
-
-            100% {
-                width: 0;
-            }
-        }
-
-
-        @keyframes cursorBlink {
-
-            50% {
-                border-color: transparent;
-            }
-        }
-
-
-        /* =========================
-           CLAIRE ARCHIVE IMAGE
-        ========================= */
-
-        .archive-card {
-
-            position: relative;
-
-            width: 100%;
-
-            max-width: 900px;
-
-            height: 450px;
-
-            margin: 0 auto;
-
-            overflow: hidden;
-
-            border: 1px solid #333;
-
-            background: #111;
-
-            transition:
-
-                border-color .4s ease,
-
-                box-shadow .4s ease;
-        }
-
-
-        .archive-card img {
-
-            width: 100%;
-
-            height: 100%;
-
-            object-fit: cover;
-
-            object-position: center 35%;
-
-            display: block;
-
-            transition:
-
-                transform .7s ease,
-
-                opacity .5s ease;
-        }
-
-
-        /* =========================
-           IMAGE OVERLAY
-        ========================= */
-
-        .archive-overlay {
-
-            position: absolute;
-
-            inset: 0;
-
-            display: flex;
-
-            flex-direction: column;
-
-            justify-content: center;
-
-            align-items: center;
-
-            padding: 30px;
-
-            background:
-
-                linear-gradient(
-
-                    rgba(0,0,0,.12),
-
-                    rgba(0,0,0,.78)
-
-                );
-
-            transition:
-
-                background .4s ease;
-        }
-
-
-        /* =========================
-           RESIDENT EVIL 2 REMAKE
-        ========================= */
-
-        .incident {
-
-            margin: 0 0 30px;
-
-            color: white;
-
-            font-size: 28px;
-
-            font-weight: bold;
-
-            letter-spacing: 4px;
-
-            text-transform: uppercase;
-
-            text-shadow:
-
-                0 0 10px rgba(255,255,255,.4);
-        }
-
-
-        /* =========================
-           ENTER ARCHIVE
-        ========================= */
-
-        .enter {
-
-            color: white;
-
-            text-decoration: none;
-
-            border: 1px solid white;
-
-            padding: 16px 38px;
-
-            font-size: 13px;
-
-            letter-spacing: 4px;
-
-            background:
-
-                rgba(0,0,0,.5);
-
-            transition: .35s;
-        }
-
-
-        /* =========================
-           HOVER
-        ========================= */
-
-        .archive-card:hover {
-
-            border-color: #d71920;
-
-            box-shadow:
-
-                0 0 25px
-                rgba(215,25,32,.18);
-        }
-
-
-        .archive-card:hover img {
-
-            transform: scale(1.05);
-
-            opacity: .82;
-        }
-
-
-        .archive-card:hover .archive-overlay {
-
-            background:
-
-                linear-gradient(
-
-                    rgba(0,0,0,.2),
-
-                    rgba(0,0,0,.84)
-
-                );
-        }
-
-
-        .archive-card:hover .enter {
-
-            color: #d71920;
-
-            border-color: #d71920;
-
-            box-shadow:
-
-                0 0 18px
-                rgba(215,25,32,.45);
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-
-            border-top: 1px solid #333;
-
-            padding: 30px 50px;
-
-            color: #666;
-
-            font-size: 12px;
-
-            letter-spacing: 1px;
-
-            text-align: center;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 700px) {
-
-            header {
-
-                padding: 20px;
-
-                flex-direction: column;
-
-                gap: 20px;
-            }
-
-
-            .music-button {
-
-                top: 15px;
-
-                right: 15px;
-            }
-
-
-            .hero {
-
-                padding: 60px 20px;
-            }
-
-
-            .hero h2 {
-
-                font-size: 52px;
-
-                margin-bottom: 35px;
-            }
-
-
-            .archive-card {
-
-                height: 350px;
-            }
-
-
-            .incident {
-
-                font-size: 20px;
-
-                letter-spacing: 2px;
-            }
-
-        }
-
-    </style>
+/* =========================
+   CLAIRE TITLE
+========================= */
+
+h1 {
+    font-size: clamp(50px, 8vw, 90px);
+    letter-spacing: 5px;
+    color: white;
+    min-height: 1.2em;
+    text-shadow:
+        0 0 12px rgba(215,25,32,.6),
+        0 0 25px rgba(215,25,32,.3);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+h1 span {
+    color: #d71920;
+    text-shadow:
+        0 0 12px rgba(215,25,32,.8),
+        0 0 25px rgba(215,25,32,.5),
+        0 0 45px rgba(215,25,32,.3);
+}
+
+.cursor {
+    display: inline-block;
+    color: #d71920;
+    margin-left: 5px;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    0%, 49% {
+        opacity: 1;
+    }
+
+    50%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            0 0 10px rgba(215,25,32,.35),
+            0 0 20px rgba(215,25,32,.2);
+    }
+
+    to {
+        text-shadow:
+            0 0 18px rgba(215,25,32,.8),
+            0 0 35px rgba(215,25,32,.45),
+            0 0 55px rgba(215,25,32,.2);
+    }
+}
+
+.subtitle {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 18px;
+}
+
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options {
+    width: 86%;
+    max-width: 1000px;
+    margin: 70px auto 100px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.option {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    color: white;
+    border: 1px solid #252525;
+    background: #111;
+    transition:
+        transform .5s ease,
+        border-color .5s ease,
+        box-shadow .5s ease;
+    animation: appear .8s ease forwards;
+}
+
+.option:nth-child(2) {
+    animation-delay: .2s;
+}
+
+
+/* =========================
+   CARD IMAGE
+========================= */
+
+.option img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.option:hover img {
+    transform: scale(1.07);
+}
+
+
+/* =========================
+   DARK OVERLAY
+========================= */
+
+.option::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.96),
+            rgba(0,0,0,.12)
+        );
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.option:hover {
+    transform: translateY(-8px);
+    border-color: #d71920;
+    box-shadow: 0 0 35px rgba(215,25,32,.25);
+}
+
+
+/* =========================
+   CARD TEXT
+========================= */
+
+.option-info {
+    position: absolute;
+    z-index: 2;
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+}
+
+.number {
+    color: #d71920;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.option-title {
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.option-description {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.enter {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    border: 1px solid #666;
+    font-size: 9px;
+    letter-spacing: 3px;
+    transition: .3s;
+}
+
+.option:hover .enter {
+    background: #d71920;
+    border-color: #d71920;
+}
+
+
+/* =========================
+   COMING SOON
+========================= */
+
+.coming-soon {
+    color: #d71920;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 18px;
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #d71920;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid #1c1c1c;
+    text-align: center;
+    padding: 45px;
+    color: #444;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+
+/* =========================
+   CARD ANIMATION
+========================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 800px) {
+
+    .music-button {
+        top: 15px;
+        right: 15px;
+        padding: 10px 12px;
+        font-size: 8px;
+    }
+
+    .back {
+        top: 18px;
+        left: 18px;
+        font-size: 9px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+        width: 92%;
+    }
+
+}
+
+
+/* =========================
+   MOBILE SMALL
+========================= */
+
+@media (max-width: 500px) {
+
+    .music-button {
+        top: 55px;
+        right: 15px;
+    }
+
+    header {
+        padding-top: 120px;
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -574,10 +419,20 @@
     class="music-button"
     onclick="toggleMusic()"
 >
-
     ♪ MUSIC OFF
-
 </button>
+
+
+<!-- =========================
+     BACK
+========================= -->
+
+<a
+    href="index.html"
+    class="back"
+>
+    ← BACK TO HEROINES
+</a>
 
 
 <!-- =========================
@@ -586,88 +441,98 @@
 
 <header>
 
-    <h1>
-
+    <div class="small-title">
         BIOHAZARD: HEROINES
+    </div>
 
-    </h1>
+    <h1 id="characterTitle"></h1>
 
-
-    <a
-        href="index.html"
-        class="back"
-    >
-
-        ← BACK TO HEROINES
-
-    </a>
+    <div class="subtitle">
+        RESIDENT EVIL ARCHIVE
+    </div>
 
 </header>
 
 
 <!-- =========================
-     CLAIRE LANDING PAGE
+     OPTIONS
 ========================= -->
 
-<section class="hero">
-
-    <div class="hero-content">
+<main class="options">
 
 
-        <!-- CLAIRE NAME -->
+    <!-- =========================
+         RESIDENT EVIL 2 REMAKE
+    ========================= -->
 
-        <h2 class="typewriter">
+    <a
+        href="clairere2.html"
+        class="option"
+    >
 
-            CLAIRE
+        <img
+            src="images/claire.jpg"
+            alt="Claire Redfield RE2 Remake"
+        >
 
-            <span>
+        <div class="option-info">
 
-                REDFIELD
+            <div class="number">
+                01 / GAME
+            </div>
 
-            </span>
+            <div class="option-title">
+                RESIDENT EVIL 2 REMAKE
+            </div>
 
-        </h2>
+            <div class="option-description">
+                CLAIRE REDFIELD — RACCOON CITY INCIDENT
+            </div>
 
-
-        <!-- LARGE CLAIRE CARD -->
-
-        <div class="archive-card">
-
-
-            <img
-                src="images/claire.jpg"
-                alt="Claire Redfield"
-            >
-
-
-            <div class="archive-overlay">
-
-
-                <h3 class="incident">
-
-                    RESIDENT EVIL 2 REMAKE
-
-                </h3>
-
-
-                <a
-                    href="clairere2.html"
-                    class="enter"
-                >
-
-                    ENTER ARCHIVE
-
-                </a>
-
-
+            <div class="enter">
+                ENTER ARCHIVE →
             </div>
 
         </div>
 
+    </a>
+
+
+    <!-- =========================
+         RESIDENT EVIL VERONICA
+    ========================= -->
+
+    <div class="option">
+
+        <img
+            src="images/claireveronica.jpg"
+            alt="Claire Redfield Code Veronica"
+        >
+
+        <div class="option-info">
+
+            <div class="number">
+                02 / GAME
+            </div>
+
+            <div class="option-title">
+                RESIDENT EVIL VERONICA
+            </div>
+
+            <div class="option-description">
+                CLAIRE REDFIELD — ROCKFORT ISLAND INCIDENT
+            </div>
+
+            <div class="coming-soon">
+                COMING NEXT YEAR / 2027
+            </div>
+
+        </div>
 
     </div>
 
-</section>
+
+</main>
 
 
 <!-- =========================
@@ -676,8 +541,7 @@
 
 <footer>
 
-    BIOHAZARD: HEROINES —
-    UNOFFICIAL FAN ARCHIVE
+    BIOHAZARD: HEROINES — CLAIRE REDFIELD
 
 </footer>
 
@@ -690,6 +554,99 @@
 
 
 /* =========================
+   CONTINUOUS TYPEWRITER TITLE
+========================= */
+
+const title =
+    document.getElementById("characterTitle");
+
+const titleText = [
+    { text: "CLAIRE ", red: false },
+    { text: "REDFIELD", red: true }
+];
+
+let charIndex = 0;
+let deleting = false;
+let currentText = "";
+
+function typeWriter() {
+
+    const fullText = "CLAIRE REDFIELD";
+
+    if (!deleting) {
+
+        charIndex++;
+
+        currentText = fullText.substring(
+            0,
+            charIndex
+        );
+
+        if (charIndex >= fullText.length) {
+
+            deleting = true;
+
+            setTimeout(typeWriter, 1800);
+
+            renderTitle();
+
+            return;
+
+        }
+
+    } else {
+
+        charIndex--;
+
+        currentText = fullText.substring(
+            0,
+            charIndex
+        );
+
+        if (charIndex <= 0) {
+
+            deleting = false;
+
+            setTimeout(typeWriter, 500);
+
+            renderTitle();
+
+            return;
+
+        }
+
+    }
+
+    renderTitle();
+
+    setTimeout(
+        typeWriter,
+        deleting ? 65 : 110
+    );
+
+}
+
+
+function renderTitle() {
+
+    const clairePart =
+        currentText.substring(0, 7);
+
+    const redfieldPart =
+        currentText.substring(7);
+
+    title.innerHTML =
+        clairePart +
+        '<span>' + redfieldPart + '</span>' +
+        '<span class="cursor">|</span>';
+
+}
+
+
+typeWriter();
+
+
+/* =========================
    MUSIC SYSTEM
 ========================= */
 
@@ -698,20 +655,16 @@ const music =
         "backgroundMusic"
     );
 
-
 const musicButton =
     document.getElementById(
         "musicButton"
     );
 
 
-/* SAVED STATE */
-
 const savedTime =
     localStorage.getItem(
         "musicTime"
     );
-
 
 const savedState =
     localStorage.getItem(
@@ -726,22 +679,14 @@ const savedState =
 if (savedTime !== null) {
 
     music.addEventListener(
-
         "loadedmetadata",
-
         function() {
 
-            try {
-
-                music.currentTime =
-                    parseFloat(savedTime);
-
-            } catch (error) {}
+            music.currentTime =
+                parseFloat(savedTime);
 
         },
-
         { once: true }
-
     );
 
 }
@@ -783,7 +728,6 @@ function updateMusicButton() {
 function startMusic() {
 
     music.play()
-
         .then(function() {
 
             localStorage.setItem(
@@ -794,12 +738,11 @@ function startMusic() {
             updateMusicButton();
 
         })
-
         .catch(function() {
 
             /*
-                Browser may block autoplay.
-                Clicking anywhere can start it.
+               Browser blocked autoplay.
+               The music button can still start it.
             */
 
         });
@@ -808,7 +751,7 @@ function startMusic() {
 
 
 /* =========================
-   TOGGLE MUSIC
+   MUSIC BUTTON
 ========================= */
 
 function toggleMusic() {
@@ -834,7 +777,7 @@ function toggleMusic() {
 
 
 /* =========================
-   SAVE MUSIC POSITION
+   SAVE CURRENT POSITION
 ========================= */
 
 setInterval(function() {
@@ -856,29 +799,24 @@ setInterval(function() {
 ========================= */
 
 window.addEventListener(
-
     "beforeunload",
-
     function() {
 
-        localStorage.setItem(
-            "musicTime",
-            music.currentTime
-        );
+        if (!music.paused) {
 
+            localStorage.setItem(
+                "musicTime",
+                music.currentTime
+            );
 
-        localStorage.setItem(
+            localStorage.setItem(
+                "musicPlaying",
+                "true"
+            );
 
-            "musicPlaying",
-
-            music.paused
-                ? "false"
-                : "true"
-
-        );
+        }
 
     }
-
 );
 
 
@@ -889,15 +827,12 @@ window.addEventListener(
 if (savedState === "true") {
 
     window.addEventListener(
-
         "load",
-
         function() {
 
             startMusic();
 
         }
-
     );
 
 }
@@ -908,17 +843,12 @@ if (savedState === "true") {
 ========================= */
 
 document.addEventListener(
-
     "click",
-
-    function() {
+    function startMusicOnFirstClick() {
 
         if (
-
             savedState === "true" &&
-
             music.paused
-
         ) {
 
             startMusic();
@@ -926,13 +856,14 @@ document.addEventListener(
         }
 
     },
-
     { once: true }
-
 );
 
 
+/* Set correct button state */
+
 updateMusicButton();
+
 
 </script>
 

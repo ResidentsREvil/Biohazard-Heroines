@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -403,6 +404,51 @@ header {
 }
 
 .contributor a:hover {
+    color: #ff526c;
+    text-decoration: underline;
+}
+
+/* =========================================
+   JAPANESE VOICE PERFORMANCE
+========================================= */
+
+.timeline-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 0;
+    color: #dddddd;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.contributor-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    vertical-align: middle;
+}
+
+.contributor-note img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #790016;
+    border-radius: 50%;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.contributor-note a {
+    color: #eeeeee;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contributor-note a:hover {
     color: #ff526c;
     text-decoration: underline;
 }
@@ -1032,9 +1078,9 @@ footer {
 
     </div>
 
-    <!-- =========================================
+    <!-- =====================================
          LOWER CONTENT
-    ========================================= -->
+    ===================================== -->
 
     <div class="lower-content">
 
@@ -1046,7 +1092,7 @@ footer {
 
             <h2>APPEARANCES</h2>
 
-            <h3>GAMES</h3>
+            <h3></h3>
 
             <table class="appearances-table">
 
@@ -1306,6 +1352,15 @@ footer {
 
             </table>
 
+            <p class="timeline-note">
+                <span class="contributor-note">
+                    <img src="images/junk.jpg" alt="Junko Minagawa">
+                    <a class="game-link" href="https://www.google.com/search?q=Junko+Minagawa" target="_blank" rel="noopener noreferrer">Junko Minagawa</a>
+                </span>
+                has voiced Ada in Japanese-language versions of the games.
+            </p>
+
+
         </section>
 
         <!-- =====================================
@@ -1359,7 +1414,7 @@ footer {
         </section>
 
         <!-- =====================================
-             ADA'S VILLAIN TIMELINE
+             HISTORY
         ====================================== -->
 
         <section class="lower-section">
@@ -1548,12 +1603,12 @@ footer {
         </section>
 
         <!-- =====================================
-             MANNEQUIN IMAGE
-        ====================================== -->
+             OUTFIT DESIGNS ACROSS ADA'S RESIDENT EVIL HISTORY
+             ====================================== -->
 
         <section class="lower-section mannequin-section">
 
-            <h2>MANNEQUIN OUTFIT COLLECTION</h2>
+            <h2>OUTFIT DESIGNS ACROSS ADA'S RESIDENT EVIL HISTORY</h2>
 
             <img
                 class="mannequin-image"

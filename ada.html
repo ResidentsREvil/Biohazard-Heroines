@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -161,6 +162,15 @@ h1 {
     letter-spacing: 5px;
 
     color: white;
+
+    min-height: 1.2em;
+
+    text-shadow:
+        0 0 12px rgba(215,25,32,.6),
+        0 0 25px rgba(215,25,32,.3);
+
+    animation:
+        titleGlow 2s ease-in-out infinite alternate;
 }
 
 h1 span {
@@ -168,7 +178,53 @@ h1 span {
     color: #d71920;
 
     text-shadow:
-        0 0 12px rgba(215,25,32,.6);
+        0 0 12px rgba(215,25,32,.8),
+        0 0 25px rgba(215,25,32,.5),
+        0 0 45px rgba(215,25,32,.3);
+}
+
+.cursor {
+
+    display: inline-block;
+
+    color: #d71920;
+
+    margin-left: 5px;
+
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+
+    0%, 49% {
+        opacity: 1;
+    }
+
+    50%, 100% {
+        opacity: 0;
+    }
+
+}
+
+@keyframes titleGlow {
+
+    from {
+
+        text-shadow:
+            0 0 10px rgba(215,25,32,.35),
+            0 0 20px rgba(215,25,32,.2);
+
+    }
+
+    to {
+
+        text-shadow:
+            0 0 18px rgba(215,25,32,.8),
+            0 0 35px rgba(215,25,32,.45),
+            0 0 55px rgba(215,25,32,.2);
+
+    }
+
 }
 
 .subtitle {
@@ -525,9 +581,7 @@ footer {
         BIOHAZARD: HEROINES
     </div>
 
-    <h1>
-        ADA <span>WONG</span>
-    </h1>
+    <h1 id="characterTitle"></h1>
 
     <div class="subtitle">
         RESIDENT EVIL ARCHIVE
@@ -636,6 +690,89 @@ footer {
 ========================= -->
 
 <script>
+
+
+/* =========================
+   CONTINUOUS TYPEWRITER TITLE
+========================= */
+
+const title =
+    document.getElementById("characterTitle");
+
+const fullText = "ADA WONG";
+
+let charIndex = 0;
+
+let deleting = false;
+
+
+function renderTitle() {
+
+    const adaPart =
+        fullText.substring(0, Math.min(charIndex, 4));
+
+    const wongPart =
+        fullText.substring(4, charIndex);
+
+    title.innerHTML =
+        adaPart +
+        '<span>' + wongPart + '</span>' +
+        '<span class="cursor">|</span>';
+
+}
+
+
+function typeWriter() {
+
+    if (!deleting) {
+
+        charIndex++;
+
+        if (charIndex >= fullText.length) {
+
+            charIndex = fullText.length;
+
+            deleting = true;
+
+            renderTitle();
+
+            setTimeout(typeWriter, 1800);
+
+            return;
+
+        }
+
+    } else {
+
+        charIndex--;
+
+        if (charIndex <= 0) {
+
+            charIndex = 0;
+
+            deleting = false;
+
+            renderTitle();
+
+            setTimeout(typeWriter, 500);
+
+            return;
+
+        }
+
+    }
+
+    renderTitle();
+
+    setTimeout(
+        typeWriter,
+        deleting ? 100 : 150
+    );
+
+}
+
+
+typeWriter();
 
 
 /* =========================
@@ -863,3 +1000,4 @@ updateMusicButton();
 </body>
 
 </html>
+```

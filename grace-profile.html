@@ -444,6 +444,63 @@ header {
 
 
 /* =========================================
+   JAPANESE VOICE ACTOR
+========================================= */
+
+.timeline-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    margin: 18px 0 0;
+
+    color: #cbbdaf;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.contributor-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    vertical-align: middle;
+}
+
+.contributor-note img {
+    display: block;
+
+    width: 34px;
+    height: 34px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 1px solid #795a3d;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 7px rgba(117, 79, 44, 0.35);
+
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.contributor-note a {
+    color: #cbbdaf;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.contributor-note a:hover {
+    color: #a9845b;
+
+    text-shadow:
+        0 0 7px rgba(120, 82, 45, 0.5);
+}
+
+
+/* =========================================
    FUN FACTS
 ========================================= */
 
@@ -882,15 +939,20 @@ footer {
 
                 <p>
 
-                    Grace Ashcroft is an FBI technical analyst who
-                    becomes involved in the investigation surrounding
-                    a series of mysterious deaths in Raccoon City.
-                    As the daughter of journalist Alyssa Ashcroft,
-                    Grace has a personal connection to the city's
-                    dark history. Despite lacking the combat experience
-                    of many Resident Evil protagonists, Grace is
-                    intelligent, determined, and capable of surviving
-                    the horrors she encounters.
+    Grace Ashcroft is an FBI technical analyst who
+    becomes involved in the investigation surrounding
+    a series of mysterious deaths in Raccoon City.
+    As the daughter of journalist Alyssa Ashcroft,
+    Grace has a personal connection to the city's
+    dark history. Despite lacking the combat experience
+    of many Resident Evil protagonists, Grace is
+    intelligent, determined, and capable of surviving
+    the horrors she encounters. Her investigation leads
+    her to the Wrenwood Hotel, where she uncovers
+    secrets connected to the case. She eventually
+    discovers Elpis, an antiviral at the center of the
+    unfolding events, and later adopts Emily, giving
+    her a new home and family.
 
                 </p>
 
@@ -993,7 +1055,7 @@ footer {
 
             <!-- GAMES -->
 
-            <h3>GAMES</h3>
+            <h3></h3>
 
             <table class="appearances-table">
 
@@ -1117,6 +1179,16 @@ footer {
                 </tr>
 
             </table>
+
+
+            <p class="timeline-note">
+                <span class="contributor-note">
+                    <img src="images/shih.jpg" alt="Shihori Kanjiya">
+                    <a class="game-link" href="https://www.google.com/search?q=Shihori+Kanjiya" target="_blank" rel="noopener noreferrer">Shihori Kanjiya</a>
+                </span>
+                has voiced Grace in Japanese-language version of the game.
+            </p>
+
 
         </section>
 
